@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lab-tracker",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "port": 8080
+    },
+    {
+      "name": "glass-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["reference/serve-preview.js"],
+      "port": 8095,
+      "url": "http://127.0.0.1:8095"
+    }
+  ]
+}

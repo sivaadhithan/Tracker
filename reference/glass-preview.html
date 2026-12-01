@@ -1,0 +1,1012 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lab Tracker – glass preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+
+
+:root{color-scheme:light}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: sticky app bar with three views (Check-in · Dashboard · Setup); check-in is a single phone-width column, dashboard a wide grid of sections. */
+:root{
+  --bg:#EDF1F4; --surface:#FFFFFF; --surface-2:#F5F8FA; --ink:#13222D; --muted:#5A6A75; --line:#D3DCE2;
+  --accent:#1F57D6; --accent-soft:#E3EBFD; --accent-ink:#FFFFFF; --hi:#F0AE33; --hi-soft:#FDF1D9;
+  --good:#1D8A57; --good-soft:#DDF3E8; --warn:#B9761A; --warn-soft:#FBEBD2; --bad:#C2413A; --bad-soft:#FBE1DF; --plan:#A9BBCA;
+  --f-display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:Consolas,ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px; --r-sm:7px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E161C; --surface:#152029; --surface-2:#1A2731; --ink:#E4ECF1; --muted:#93A4AF; --line:#283845;
+  --accent:#6F9BFF; --accent-soft:#1D2D4D; --accent-ink:#0E161C; --hi:#F4C057; --hi-soft:#3A2F17;
+  --good:#4CC28C; --good-soft:#163527; --warn:#E5A84B; --warn-soft:#3A2A13; --bad:#F07870; --bad-soft:#3D1F1D; --plan:#4A5E6E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161C; --surface:#152029; --surface-2:#1A2731; --ink:#E4ECF1; --muted:#93A4AF; --line:#283845;
+  --accent:#6F9BFF; --accent-soft:#1D2D4D; --accent-ink:#0E161C; --hi:#F4C057; --hi-soft:#3A2F17;
+  --good:#4CC28C; --good-soft:#163527; --warn:#E5A84B; --warn-soft:#3A2A13; --bad:#F07870; --bad-soft:#3D1F1D; --plan:#4A5E6E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* app bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:14px;padding-block:10px;max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.brand-mark svg{display:block}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;color:var(--muted)}
+.tab[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.conn{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--good)}.dot.off{background:var(--warn)}
+
+main{max-width:1280px;margin:0 auto;padding-block:18px 60px}
+.view[hidden]{display:none!important}
+.notice{background:var(--hi-soft);border:1px solid var(--hi);color:var(--ink);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:26px 12px;font-size:13px}
+
+/* ---------- CHECK-IN ---------- */
+.ci{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who label{font-weight:600}
+.who select{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.streak{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--hi-soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.streak svg{flex:none}
+.weeknav{display:flex;align-items:center;gap:8px}
+.weeknav h2{font-size:18px;flex:1;text-align:center}
+.iconbtn{border:1px solid var(--line);background:var(--surface);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.day .dn{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day .dd{font-family:var(--f-display);font-weight:700;font-size:17px}
+.day .fill{width:70%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.day .fill i{display:block;height:100%;background:var(--good)}
+.day[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.day.today .dd{color:var(--accent)}
+.daycard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{flex:none}
+.daymeta{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.daymeta h3{font-size:20px}
+.daymeta .sub{color:var(--muted);font-size:13px}
+.dayactions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.hi{background:var(--hi);border-color:var(--hi);color:#1b1407}
+.btn:disabled{opacity:.5;cursor:default}
+.recents{display:flex;gap:6px;flex-wrap:wrap}
+.recents .lbl{font-size:12px;color:var(--muted);width:100%}
+.chip{border:1px dashed var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font-size:12.5px}
+.chip b{font-weight:600}
+.entries{display:flex;flex-direction:column;gap:10px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.entry-head{display:flex;gap:10px;align-items:flex-start}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.np{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.entry-title{flex:1;min-width:0}
+.entry-title b{display:block;font-size:15px}
+.entry-title span{color:var(--muted);font-size:12.5px}
+.x{border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:50%}
+.x:hover{background:var(--bad-soft);color:var(--bad)}
+.steppers{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.stepper{display:flex;flex-direction:column;gap:4px}
+.stepper .sl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stepper .ctl{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.stepper button{border:0;background:transparent;width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:600;color:var(--ink)}
+.stepper button:hover{background:var(--accent-soft)}
+.stepper input{width:100%;min-width:0;border:0;background:transparent;text-align:center;font-family:var(--f-mono);font-size:15px;padding:0}
+.stepper.actual .ctl{border-color:var(--good);background:var(--good-soft)}
+.note{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;background:var(--surface-2);font-size:13px;resize:vertical;min-height:36px}
+.add{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px}
+.add.open{border-style:solid;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2);align-self:flex-start}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.pick-h{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:8px 12px;font-weight:600;font-size:13px;text-align:left}
+.tile small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.tile[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tile[aria-pressed="true"] small{color:var(--surface);opacity:.75}
+.unitbadge{font-family:var(--f-mono);font-size:10.5px;background:var(--hi-soft);color:var(--ink);border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:500}
+.savestate{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
+
+/* ---------- DASHBOARD ---------- */
+.dash{display:flex;flex-direction:column;gap:18px}
+.dash-top{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.dash-top h2{font-size:26px;margin-right:auto}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.field select,.field input{padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.kpi .v{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.1}
+.kpi .v small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:500}
+.kpi .meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.kpi .meter i{display:block;height:100%;background:var(--accent)}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sec-h h3{font-size:17px}
+.sec-h p{margin:0;color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.idle{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.cat{font-size:11px;color:var(--muted)}
+.mini{display:flex;align-items:center;gap:6px}
+.mini .track{flex:1;min-width:60px;height:6px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.mini .track i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.mini .track i.over{background:var(--bad)}
+.heat td.c{text-align:center;font-family:var(--f-mono);font-size:12px;padding:6px 4px;border-left:1px solid var(--line)}
+.cell-pa{display:flex;flex-direction:column;line-height:1.2}
+.cell-pa .a{font-weight:500}
+.cell-pa .p{color:var(--muted);font-size:10.5px}
+.lowc{background:var(--bad-soft)}.okc{background:var(--good-soft)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.feed-item{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;background:var(--surface-2);font-size:13px}
+.feed-item .meta{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto}
+.sample-banner{background:var(--hi-soft);border:1px dashed var(--hi);border-radius:var(--r);padding:8px 12px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- SETUP ---------- */
+.setup{display:flex;flex-direction:column;gap:16px}
+.setup textarea,.setup input[type=text],.setup input[type=number],.setup input[type=date],.setup select{border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;background:var(--surface);color:var(--ink);font-size:13px;width:100%;min-width:0}
+.setup td{padding:4px}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.setup .row .field{min-width:160px}
+.chk{width:18px;height:18px;accent-color:var(--accent)}
+.savebar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:19;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:520px){.brand h1{font-size:17px}.tab{padding:6px 10px}.day .dd{font-size:15px}}
+
+/* ---------- v2 additions: identity, people, productivity controls ---------- */
+.idcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.idcard h3{font-size:18px}
+.idcard p{margin:0;color:var(--muted);font-size:13px}
+.idrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.idrow select{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.badge.ok{background:var(--good-soft);color:var(--good)}
+.badge.wait{background:var(--warn-soft);color:var(--warn)}
+.badge.admin{background:var(--accent-soft);color:var(--accent)}
+.linkbtn{border:0;background:transparent;color:var(--accent);font-weight:600;padding:0;font-size:12.5px;text-decoration:underline}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctrls .seg{align-self:auto}
+.ctrls select{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+tr.sub td{background:var(--surface-2);font-weight:600}
+tr.det td:first-child{padding-left:22px}
+tr.det td{color:var(--ink)}
+td.wk{text-align:center;font-family:var(--f-mono);font-size:12px;border-left:1px solid var(--line);padding:6px 6px;white-space:nowrap}
+td.wk small{display:block;color:var(--muted);font-size:10px}
+.slow{background:var(--bad-soft)}.fast{background:var(--good-soft)}
+.people td{vertical-align:middle}
+.people select{padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
+.av{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:6px}
+
+.userchip{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.userchip b{color:var(--ink)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- demo: project progress, project lead ---------- */
+.demo-bar{background:var(--hi-soft);border-bottom:1px solid var(--hi)}
+.demo-in{max-width:1280px;margin:0 auto;padding-block:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.demo-in b{font-weight:700}
+.roleseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.roleseg button{border:0;background:transparent;padding:5px 12px;border-radius:999px;font-weight:600;color:var(--muted);font-size:12.5px}
+.roleseg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.can{color:var(--muted);font-size:12.5px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+@media (max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pc-head{display:flex;gap:10px;align-items:flex-start}
+.pc-head h3{font-size:20px;line-height:1.15}
+.pc-head .cat{display:block;margin-top:2px}
+.pc-head .pill{margin-left:auto}
+.bigp{display:flex;align-items:flex-end;gap:14px}
+.bigp .pct{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:.9;letter-spacing:-.02em}
+.bigp .pct small{font-size:18px;font-weight:700}
+.bigp .what{font-size:12px;color:var(--muted);line-height:1.35}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar2{display:grid;grid-template-columns:88px 1fr 44px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.bar2 .tr{height:9px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.bar2 .tr i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.bar2 .num{text-align:right;color:var(--ink)}
+.lines{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:12.5px}
+.line .lt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line .lv{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.line .lb{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.line .lb i{display:block;height:100%;background:var(--accent)}
+.line .lb i.done{background:var(--good)}
+.pfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+.pfoot .k{color:var(--muted);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.pfoot .v{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip2{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--surface-2);white-space:nowrap}
+.chip2 b{font-weight:600}
+.spark{display:block;width:100%;height:46px}
+.sched{display:flex;gap:6px;flex-wrap:wrap}
+.sched span{font-size:11px;border-radius:6px;padding:3px 7px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.sched span.hit{border-color:var(--good);background:var(--good-soft)}
+.sched span.miss{border-color:var(--bad);background:var(--bad-soft)}
+.prodtbl td.c2{text-align:center;border-left:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+.prodtbl td.c2 .u{font-family:var(--f-display);font-weight:700;font-size:16px;display:block}
+.prodtbl td.c2 .r{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.prodtbl td.c2.slow{background:var(--bad-soft)}.prodtbl td.c2.fast{background:var(--good-soft)}
+.prodtbl tr.eng{cursor:pointer}
+.prodtbl tr.eng:hover td{background:var(--surface-2)}
+.prodtbl tr.det td{font-size:12px;color:var(--muted);background:var(--surface-2)}
+.caret{display:inline-block;width:14px;color:var(--muted);transition:transform .15s}
+.open .caret{transform:rotate(90deg)}
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.prow .nm{min-width:180px;flex:1}
+.prow .nm b{font-size:15px}
+.editor{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.editor h3{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.editor .field input,.editor .field select,.editor td input,.editor td select,.editor textarea{padding:7px 9px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:13.5px;width:100%;min-width:0}
+.editor td{padding:4px}
+.editor td.n{padding-right:10px}
+.hint{font-size:12px;color:var(--muted)}
+.ro-note{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:8px 10px}
+.errbox{color:var(--bad);font-size:13px;min-height:18px}
+
+/* ---------- standalone additions: login, user chip, accounts ---------- */
+.login-wrap{min-height:calc(100vh - 40px);display:grid;place-items:center;padding-block:40px}
+.login{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 26px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+.login .brand{margin:0 0 4px}
+.login h2{font-size:22px}
+.login p{margin:0;color:var(--muted);font-size:13px}
+.login label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.login input{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink);font-size:15px}
+.login .btn{padding:10px 14px;font-size:14px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.userchip{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.userchip b{color:var(--ink)}
+.userchip .linkbtn{font-size:12.5px}
+.secret{font-family:var(--f-mono);background:var(--hi-soft);border:1px dashed var(--hi);border-radius:var(--r-sm);padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.secret code{font-size:15px;font-weight:600;letter-spacing:.04em}
+.adduser{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.adduser .field input,.adduser .field select{min-width:150px}
+
+/* ---------- full demo extras ---------- */
+:root{--c-act:#1F57D6;--c-plan:#C7841B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-act:#5C8CF5;--c-plan:#B98527}}
+:root[data-theme="dark"]{--c-act:#5C8CF5;--c-plan:#B98527}
+.demo-acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.acc{border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-sm);padding:9px 11px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink);cursor:pointer}
+.acc b{font-size:14px}.acc span{font-size:11.5px;color:var(--muted)}
+.acc:hover{border-color:var(--accent)}
+.phase{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:3px 10px;align-items:center;font-size:12.5px}
+.phase .pn{font-weight:600}
+.phase .pp{font-family:var(--f-mono);text-align:right}
+.phase .lb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.phase .lb i{display:block;height:100%;background:var(--accent)}
+.phase .lb i.done{background:var(--good)}
+.phase .sub{grid-column:1/-1;font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+.details summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:600}
+.details .lines{margin-top:8px}
+.ph-h td{background:var(--surface-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.editor .inc,.matrix input{width:18px;height:18px;accent-color:var(--accent)}
+.editor tr.off td{opacity:.55}
+.tile .tg{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:1px}
+.miss{color:var(--bad);font-weight:600}
+.teamday{display:flex;flex-direction:column;gap:8px}
+.tdrow{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;background:var(--surface)}
+.tdrow .who2{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tdrow ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+.tdrow li{margin:2px 0}
+.resetbtn{margin-left:auto}
+.rolechips{display:flex;gap:4px;flex-wrap:wrap}
+/* productivity */
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:920px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);position:relative;min-width:0}
+.panel-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.panel-h h4{margin:0;font-size:14px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grp{cursor:pointer;outline:none}
+.chart .grp:focus .hit{stroke:var(--accent);stroke-width:2}
+.ctip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;border-radius:6px;padding:7px 9px;line-height:1.5;white-space:nowrap;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ctip b{font-size:12.5px}
+.ctip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.cmp{display:flex;flex-direction:column;gap:4px}
+.cmprow{display:grid;grid-template-columns:82px minmax(0,1fr) 92px;gap:8px;align-items:center;border:0;background:none;padding:4px 4px;border-radius:6px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.cmprow:hover,.cmprow:focus-visible{background:var(--surface-2)}
+.cmprow .tr3{position:relative;height:14px;background:var(--surface-2);border-radius:3px}
+.cmprow .tr3 i{position:absolute;left:0;top:0;bottom:0;background:var(--c-act);border-radius:0 4px 4px 0}
+.cmprow .tr3 s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.cmprow .val{font-family:var(--f-mono);font-size:12px;text-align:right}
+.cmprow .val small{color:var(--muted)}
+.ptbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.ptbl th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);font-weight:600}
+.ptbl td{padding:6px;border-bottom:1px solid var(--line)}
+.ptbl .n{text-align:right;font-family:var(--f-mono)}
+.ptbl tr.selw td{background:var(--accent-soft)}
+.tslow{color:var(--bad);font-weight:600}.tfast{color:var(--good);font-weight:600}
+.chipbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chipbtn[aria-pressed="true"]::before{content:"✓ "}
+.chipbtn:disabled{opacity:.7;cursor:not-allowed}
+.matrix th.rc{text-align:center;min-width:96px}
+.matrix td.cb{text-align:center}
+.matrix .grp-h td{background:var(--surface-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.newrole{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px}
+</style>
+<link rel="stylesheet" href="glass-layer.css">
+
+<div class="demo-bar"><div class="demo-in wrap">
+  <b>Glass preview · dummy data</b><span id="demo-hint">Sign in with any demo account below. Changes are kept in this browser until you reset.</span>
+  <button class="btn resetbtn" id="demo-reset">Reset demo data</button>
+</div></div>
+
+<!-- LOGIN -->
+<div class="login-wrap wrap" id="view-login">
+  <form class="login" id="login-form" autocomplete="off">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 2h6M7 2v5L3 15h12L11 7V2" fill="none" stroke="#F0AE33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 12h8" stroke="#F0AE33" stroke-width="1.8" stroke-linecap="round"/></svg></div><h1>Test Lab Tracker</h1></div>
+    <h2>Sign in</h2>
+    <label>Username<input id="li-user" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input id="li-pass" type="password" required></label>
+    <div class="err" id="li-err" role="alert"></div>
+    <button class="btn primary" type="submit" id="li-btn">Sign in</button>
+    <p>Demo accounts – click one to fill it in (password <b>demo</b>):</p>
+    <div class="demo-acc" id="demo-acc"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="bar"><div class="bar-in wrap">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 2h6M7 2v5L3 15h12L11 7V2" fill="none" stroke="#F0AE33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 12h8" stroke="#F0AE33" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <h1>Test Lab Tracker</h1>
+  </div>
+  <nav class="tabs" aria-label="Views" id="tabs"></nav>
+  <div class="userchip"><b id="uc-name"></b><span id="uc-role" class="rolechips"></span><button class="linkbtn" id="uc-out">Sign out</button></div>
+</div></div>
+
+<main class="wrap">
+  <!-- CHECK-IN -->
+  <section class="view ci" id="view-checkin" hidden>
+    <div id="who"></div>
+    <div id="ci-main">
+      <div class="weeknav">
+        <button class="iconbtn" id="wk-prev" aria-label="Previous week"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <h2 id="wk-label">—</h2>
+        <button class="iconbtn" id="wk-next" aria-label="Next week"><svg width="14" height="14" viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="days" id="days" style="margin-top:12px"></div>
+      <div class="daycard" style="margin-top:14px">
+        <svg class="ring" id="ring" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"></svg>
+        <div class="daymeta">
+          <h3 id="day-title">—</h3>
+          <div class="sub" id="day-sub"></div>
+          <div class="dayactions">
+            <button class="btn" id="copy-prev">Copy previous day's plan</button>
+            <button class="btn hi" id="done-day">Wrap up the day</button>
+          </div>
+        </div>
+      </div>
+      <div class="entries" id="entries" style="margin-top:14px"></div>
+      <div class="add" id="add" style="margin-top:14px">
+        <button class="btn primary" id="add-open" style="align-self:flex-start">+ Add activity</button>
+        <div id="add-body" hidden>
+          <div class="seg" role="group" aria-label="Activity type"><button id="type-p" aria-pressed="true">Project</button><button id="type-n" aria-pressed="false">Non-project</button></div>
+          <div class="pick-h" id="pick1-h">Project</div>
+          <div class="tiles" id="pick1"></div>
+          <div class="pick-h" id="pick2-h" hidden>Activity</div>
+          <div class="tiles" id="pick2"></div>
+          <button class="btn" id="add-cancel" style="align-self:flex-start">Cancel</button>
+        </div>
+      </div>
+      <div class="savestate" id="savestate" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view dash" id="view-dashboard" hidden>
+    <div class="dash-top"><h2>Lab dashboard</h2><span class="hint" id="asof"></span></div>
+    <div class="summary" id="summary"></div>
+    <div class="sec-h" style="margin:4px 0 -6px"><h3>Project progress</h3><p>Progress = work done against the lead's scope, in estimated hours. Counted work (TCs, clauses) is done count × hours per unit; effort work (vendor calls, KT, test bed setup…) is hours spent against the hours planned, or 100% once the lead marks it complete.</p></div>
+    <div class="pgrid" id="pgrid"></div>
+
+    <div class="sec" id="prod">
+      <div class="sec-h"><h3>Engineer productivity</h3><p id="pr-cap"></p></div>
+      <div class="ctrls">
+        <label class="field">Engineer<select id="pr-eng"></select></label>
+        <label class="field">Project<select id="pr-proj"></select></label>
+        <div class="seg" role="group" aria-label="Period"><button id="pr-all" aria-pressed="true">Whole project</button><button id="pr-wk" aria-pressed="false">One week</button></div>
+        <label class="field" id="pr-week-f" hidden>Week<select id="pr-week"></select></label>
+      </div>
+      <div class="summary" id="pr-kpis"></div>
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel-h"><h4>Weekly plan vs actual</h4>
+            <div class="seg" role="group" aria-label="Measure"><button data-m="hours">Hours</button><button data-m="tcs">TCs</button><button data-m="clauses">Clauses</button></div></div>
+          <div class="legend"><span><i style="background:var(--c-plan)"></i>Planned (new only)</span><span><i style="background:var(--c-act)"></i>Actual</span><span id="pr-chart-note"></span></div>
+          <div class="chart" id="pr-chart"></div>
+          <details class="details"><summary>Show as table</summary><div class="tbl"><table class="ptbl" id="pr-wtbl"></table></div></details>
+        </div>
+        <div class="panel" id="pr-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="view" id="view-projects" hidden>
+    <div class="dash-top" style="margin-bottom:12px"><h2>Projects</h2><button class="btn primary" id="p-new">+ New project</button></div>
+    <div id="editor-slot"></div>
+    <div class="plist" id="plist" style="margin-top:12px"></div>
+  </section>
+
+  <!-- TEAM STATUS -->
+  <section class="view dash" id="view-team" hidden>
+    <div class="dash-top"><h2 id="team-title">Team status</h2>
+      <label class="field">Project<select id="tm-proj"></select></label>
+      <label class="field">Week<select id="tm-week"></select></label></div>
+    <div class="sec"><div class="sec-h"><h3>Daily hours</h3><p>Actual over planned hours per engineer per day, all their work. Red = below 90% of plan on a past day.</p></div><div class="tbl heat"><table id="t-team"></table></div></div>
+    <div class="sec"><div class="sec-h"><h3 id="tm-day-h">Today</h3><p>What each team member logged on this project, with remarks and blockers.</p></div>
+      <div class="ctrls"><label class="field">Day<select id="tm-day"></select></label></div>
+      <div class="teamday" id="tm-dayfeed"></div></div>
+  </section>
+
+  <!-- ACCESS (RBAC) -->
+  <section class="view setup" id="view-access" hidden>
+    <div class="dash-top"><h2>Access control</h2></div>
+    <div class="sec"><div class="sec-h"><h3>Users and their roles</h3><p>Click a role to give it to or take it from a person. Roles add up: someone with Engineer + Project Lead gets both sets of features. Tabs a person has no permission for are hidden from them, not just locked.</p></div>
+      <div id="secret-slot"></div>
+      <div class="tbl people"><table id="t-users"></table></div></div>
+    <div class="sec"><div class="sec-h"><h3>Roles and permissions</h3><p>What each role can open and do. The dashboard is visible to everyone and needs no permission. Admin always has everything, so nobody can lock the lab out.</p></div>
+      <div class="tbl"><table class="matrix" id="t-matrix"></table></div>
+      <div class="newrole"><label class="field">New role<input id="nr-name" placeholder="e.g. Quality Lead" maxlength="30"></label><button class="btn" id="nr-add">+ Add role</button></div></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+const CFG={"cats": ["TSTP", "TSTL Certification", "TSTL Customer", "NABL/TEC Customer", "NABL/TEC Certification"], "acts": {"TSTP": ["Project Planning/Vendor communication", "KT", "Setup Bringup", "Test Case Creation", "Test Case Review", "Test Case Execution", "Test Case Documentation", "Execution internal review", "Addressing Internal Review Comments", "External Review Presentation", "Addressing External Review Comments", "Backup configuration", "Issue Debugging / Working with OEM for fix", "PPA", "Learning/3GPP/RFC/OEM Documentation"], "TSTL Certification": ["Project Planning/Vendor communication", "KT", "Setup Bringup", "Test Case Creation", "Test Case Review", "Test Case Execution", "Test Case Documentation", "Execution internal review", "Addressing Internal Review Comments", "External Review Presentation", "Addressing External Review Comments", "Backup configuration", "Audit", "Application process", "Issue Debugging / Working with OEM for fix", "PPA", "Learning/3GPP/RFC/OEM Documentation"], "TSTL Customer": ["Project Planning/Vendor communication", "KT", "Setup Bringup", "Test Case Creation", "Test Case Review", "Test Case Execution", "Test Case Documentation", "Execution internal review", "Addressing Internal Review Comments", "External Review Presentation", "Addressing External Review Comments", "Backup configuration", "Issue Debugging / Working with OEM for fix", "PPA", "Learning/3GPP/RFC/OEM Documentation"], "NABL/TEC Customer": ["Project Planning/Vendor communication", "KT", "Setup Bringup", "Test Case Creation", "Test Case Review", "Test Case Execution", "Test Case Documentation", "Execution internal review", "Addressing Internal Review Comments", "Backup configuration", "Issue Debugging / Working with OEM for fix", "PPA", "Learning/3GPP/RFC/OEM Documentation"], "NABL/TEC Certification": ["Project Planning/Vendor communication", "KT", "Setup Bringup", "Test Case Creation", "Test Case Review", "Test Case Execution", "Test Case Documentation", "Execution internal review", "Addressing Internal Review Comments", "Backup configuration", "Audit", "Application process", "Issue Debugging / Working with OEM for fix", "PPA", "Learning/3GPP/RFC/OEM Documentation"]}, "units": {"Project Planning/Vendor communication": "", "KT": "", "Setup Bringup": "", "Test Case Creation": "TCs", "Test Case Review": "Clauses", "Execution internal review": "Clauses", "Addressing Internal Review Comments": "Clauses", "External Review Presentation": "", "Addressing External Review Comments": "Clauses", "Backup configuration": "", "Audit": "", "Application process": "", "Issue Debugging / Working with OEM for fix": "", "PPA": "", "Learning/3GPP/RFC/OEM Documentation": "", "Test Case Execution": "TCs", "Test Case Documentation": "TCs"}, "eng": ["Priyanga", "Dinesh", "Raja", "Hari", "Siva", "Raghul", "Satheesh", "Mithran"], "np": [{"acts": ["Tool Validation", "Backup Activity", "Documentation", "Other Quality/Audit related activities", "Mail"], "name": "Quality"}, {"acts": ["Daily Standup Meeting", "Weekly Status Report Meeting", "Review Meeting", "Technical Meeting/Webinars", "Other Meetings"], "name": "Meetings"}, {"acts": ["Lab explanation to external visitors", "Office-related purchases from outside", "Infra issues fix \u2013 AC, door locking, etc.", "Timesheet / sheet filling"], "name": "Admin / Support activities"}, {"acts": ["Mentoring", "Assisting other engineers", "Tool Exploration", "Non-Project related E-Mail Follow ups"], "name": "Other Technical Activities"}, {"name": "Absence", "acts": ["Sick Leave", "Casual Leave", "Earned Leave", "Optional Leave", "Company holiday", "LOP Leave"]}]};
+const $=id=>document.getElementById(id);
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}for(const k of kids.flat())if(k!=null)e.append(k.nodeType?k:document.createTextNode(String(k)));return e;};
+const SVGNS="http://www.w3.org/2000/svg";
+const sv=(tag,attrs={},...kids)=>{const e=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v);}for(const k of kids.flat())if(k!=null)e.append(k);return e;};
+const fmt=(n,dp=1)=>(n==null||isNaN(n)||!isFinite(n))?"–":(Math.round(n*10**dp)/10**dp).toLocaleString(undefined,{maximumFractionDigits:dp});
+const pct=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+let toastT; const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- dates ---------- */
+const DAY=864e5,MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ORD=["1st","2nd","3rd","4th","5th"],DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d));},ds=d=>d.toISOString().slice(0,10);
+const add=(s,n)=>ds(new Date(pd(s).getTime()+n*DAY)),dow=s=>(pd(s).getUTCDay()+6)%7,monday=s=>add(s,-dow(s));
+const short=s=>{const d=pd(s);return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;},longDay=s=>`${DN[dow(s)]} ${short(s)}`;
+const weekLabel=m=>{const d=pd(m);return `${MON[d.getUTCMonth()]} ${ORD[Math.floor((d.getUTCDate()-1)/7)]} week`;};
+const weekShort=m=>{const d=pd(m);return `${MON[d.getUTCMonth()]} ${ORD[Math.floor((d.getUTCDate()-1)/7)]} wk`;};
+function workdays(a,b){if(b<a)return 0;let n=0;for(let d=a;d<=b;d=add(d,1))if(dow(d)<5)n++;return n;}
+function addWorkdays(a,n){let d=a,k=dow(a)<5?1:0;while(k<n){d=add(d,1);if(dow(d)<5)k++;}return d;}
+function wdList(a,b){const o=[];for(let d=a;d<=b;d=add(d,1))if(dow(d)<5)o.push(d);return o;}
+const TODAY="2026-11-20", FIRST="2026-10-26";
+
+/* ---------- project lifecycle: phases and activities ---------- */
+const PHASES=[
+ {id:"plan",name:"Planning & vendor / client",acts:["Project Planning/Vendor communication","Application process"],win:[0,.25]},
+ {id:"prep",name:"Preparation (KT, test bed)",acts:["KT","Learning/3GPP/RFC/OEM Documentation","Setup Bringup","Backup configuration"],win:[0,.35]},
+ {id:"tc",name:"Test cases",acts:["Test Case Creation","Test Case Review","Addressing Internal Review Comments"],win:[.15,1]},
+ {id:"exec",name:"Execution & documentation",acts:["Test Case Execution","Test Case Documentation","Execution internal review","Issue Debugging / Working with OEM for fix"],win:[.4,1]},
+ {id:"close",name:"Closure",acts:["External Review Presentation","Addressing External Review Comments","Audit","PPA"],win:[.85,1]},
+];
+const phaseOf=a=>PHASES.find(p=>p.acts.includes(a))||{id:"other",name:"Other"};
+const unitOf=a=>CFG.units[a]||"";
+const LABEL={"Project Planning/Vendor communication":"Vendor / client communication & planning","Setup Bringup":"Test bed setup","Learning/3GPP/RFC/OEM Documentation":"Learning (3GPP / RFC / OEM docs)","Issue Debugging / Working with OEM for fix":"Issue debugging with OEM"};
+const lab=a=>LABEL[a]||a;
+const actsForCat=c=>CFG.acts[c]||[];
+const TC_ACTS={"Test Case Creation":"created","Test Case Execution":"executed","Test Case Documentation":"documented"};
+
+/* ---------- RBAC ---------- */
+const PERMS=[
+ {g:"Check-in",items:[["checkin.own","Log their own day"],["checkin.others","Log or correct anyone's day"]]},
+ {g:"Projects",items:[["projects.view","See the Projects tab (list and scope)"],["projects.create","Create projects"],["projects.editOwn","Edit projects they lead"],["projects.editAll","Edit any project and change its lead"]]},
+ {g:"Team status",items:[["team.own","Team status for projects they lead"],["team.all","Team status for all projects"]]},
+ {g:"Access",items:[["access.manage","Manage users, roles and permissions"]]},
+];
+const ALLP=PERMS.flatMap(g=>g.items.map(i=>i[0]));
+
+/* ---------- demo store ---------- */
+const KEY="ltdemo.v4";
+let DB, ME=null;
+function seed(){
+  const roles=[
+    {id:"engineer",name:"Engineer",perms:["checkin.own"]},
+    {id:"lead",name:"Project Lead",perms:["projects.view","projects.create","projects.editOwn","team.own"]},
+    {id:"manager",name:"Lab Manager",perms:["projects.view","team.all"]},
+    {id:"admin",name:"Admin",perms:ALLP.slice(),locked:true},
+  ];
+  const users=[{u:"admin",name:"Administrator",roles:["admin"],eng:""}];
+  const leads={Siva:1,Hari:1,Dinesh:1};
+  for (const e of CFG.eng) users.push({u:e.toLowerCase(),name:e,roles:leads[e]?["engineer","lead"]:["engineer"],eng:e});
+  const P=(id,name,cat,lead,start,end,b,a,w,dep,res,scope)=>({id,name,cat,lead,start,end,best:b,avg:a,worst:w,dep,res,scope});
+  const C=(act,qty,hpu,done,who)=>({act,qty,hpu,_done:done,_who:who}), H=(act,hrs,logged,who,complete)=>({act,hrs,complete:!!complete,_done:logged,_who:who});
+  const projects=[
+   P("p1","VTD","TSTP","Siva","2026-10-26","2026-12-18",35,40,55,"Teltonika setup & ~1 week turnaround for fixes.",
+     [{eng:"Siva",hpw:20},{eng:"Raja",hpw:30},{eng:"Priyanga",hpw:25},{eng:"Raghul",hpw:30}],
+     [H("Project Planning/Vendor communication",16,12,["Siva"]),H("KT",12,12,["Siva","Raja","Priyanga"],true),H("Learning/3GPP/RFC/OEM Documentation",10,8,["Raja","Priyanga"]),
+      H("Setup Bringup",24,20,["Raghul"]),H("Backup configuration",6,2,["Raghul"]),
+      C("Test Case Creation",500,0.25,410,["Priyanga","Raja","Siva"]),C("Test Case Review",171,0.5,120,["Siva","Priyanga"]),C("Addressing Internal Review Comments",171,0.15,90,["Raja"]),
+      C("Test Case Execution",150,0.7,40,["Raghul","Raja"]),C("Test Case Documentation",150,0.3,30,["Raja","Raghul"]),C("Execution internal review",171,0.3,12,["Priyanga"]),H("Issue Debugging / Working with OEM for fix",30,10,["Raghul"]),
+      H("External Review Presentation",8,0,[]),C("Addressing External Review Comments",171,0.1,0,[]),H("PPA",6,0,[])]),
+   P("p2","WiFi v1","TSTL Certification","Hari","2026-11-02","2027-01-15",40,48,60,"Lab space for the AP setup – AP bring-up slipped 1 week.",
+     [{eng:"Hari",hpw:15},{eng:"Satheesh",hpw:30}],
+     [H("Project Planning/Vendor communication",12,4,["Hari"]),H("Application process",8,8,["Hari"],true),H("KT",16,16,["Hari","Satheesh"],true),H("Setup Bringup",30,6,["Satheesh"]),
+      C("Test Case Creation",220,0.4,34,["Satheesh","Hari"]),C("Test Case Review",60,0.5,8,["Hari"]),
+      C("Test Case Execution",220,0.55,0,[]),C("Test Case Documentation",220,0.25,0,[]),H("Issue Debugging / Working with OEM for fix",20,0,[]),H("Audit",10,0,[]),H("PPA",6,0,[])]),
+   P("p3","NetAR","NABL/TEC Customer","Dinesh","2026-10-26","2026-12-04",22,26,32,"NetAR licence from the customer (arrived 28 Oct).",
+     [{eng:"Dinesh",hpw:30},{eng:"Mithran",hpw:25}],
+     [H("Project Planning/Vendor communication",8,8,["Dinesh"],true),H("KT",6,6,["Dinesh","Mithran"],true),H("Setup Bringup",20,20,["Mithran"],true),H("Backup configuration",4,4,["Mithran"]),
+      C("Test Case Creation",120,0.3,120,["Dinesh"]),C("Test Case Execution",120,0.5,70,["Mithran","Dinesh"]),C("Test Case Documentation",120,0.25,60,["Dinesh","Mithran"]),C("Execution internal review",40,0.5,12,["Dinesh"]),
+      H("Issue Debugging / Working with OEM for fix",16,9,["Mithran"])]),
+  ];
+  for (const p of projects) for (const r of p.res){ r.from=p.start; r.to=p.end; }
+  const SPEED={Siva:1.12,Raja:1.18,Priyanga:.92,Raghul:1.05,Hari:.95,Satheesh:1.08,Dinesh:.9,Mithran:1.22};
+  const OVERPLAN={Siva:1.1,Raja:1.25,Priyanga:1.08,Raghul:1.15,Hari:1.1,Satheesh:1.2,Dinesh:1.05,Mithran:1.12};
+  let s=11; const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+  const days={}, load={}, carry={};
+  const put=(eng,date,row)=>{ const k=eng+"|"+date; const d=days[k]||(days[k]={date,eng,rows:[]});
+    const ex=d.rows.find(x=>x.type===row.type&&x.proj===row.proj&&x.act===row.act);
+    if (ex){ for (const f of ["ph","ah","pq","aq"]) if(row[f]!=null) ex[f]=Math.round(((+ex[f]||0)+row[f])*100)/100; } else d.rows.push({id:Math.random().toString(36).slice(2,9),rem:"",...row}); };
+  const yday=add(TODAY,-1);
+  for (const p of projects){
+    const all=wdList(p.start,p.end), past=wdList(p.start,yday); if(!past.length) continue;
+    for (const l of p.scope){
+      const amt=l._done, who=l._who; delete l._done; delete l._who; if(!amt||!who.length) continue;
+      const ph=phaseOf(l.act); let a=Math.floor(ph.win[0]*all.length), b=Math.min(past.length, Math.ceil(ph.win[1]*all.length));
+      if (b-a<2){ a=Math.max(0,past.length-Math.max(3,Math.ceil(past.length/3))); b=past.length; }
+      const win=past.slice(a,b); const sh=win.map(()=>.6+rnd()*.8); const tot=sh.reduce((x,y)=>x+y,0);
+      let left=amt;
+      win.forEach((d0,i)=>{ let d=d0; let q = i===win.length-1 ? left : (l.qty!=null? Math.round(amt*sh[i]/tot) : Math.round(amt*sh[i]/tot*2)/2); q=Math.max(0,Math.min(q,left)); left-=q; if(!q) return;
+        const cost=l.qty!=null?q*l.hpu:q; let e=who.slice().sort((x,y)=>(load[x+"|"+d]||0)-(load[y+"|"+d]||0))[0];
+        if ((load[e+"|"+d]||0)+cost>7.5){ const alt=win.map(dd=>[dd,who.slice().sort((x,y)=>(load[x+"|"+dd]||0)-(load[y+"|"+dd]||0))[0]]).sort((A,B)=>(load[A[1]+"|"+A[0]]||0)-(load[B[1]+"|"+B[0]]||0))[0]; d=alt[0]; e=alt[1]; }
+        load[e+"|"+d]=(load[e+"|"+d]||0)+cost;
+        if (l.qty!=null){
+          // how plans are made today: fresh target for the day + yesterday's shortfall carried in
+          const ck=e+"|"+p.name+"|"+l.act, fresh=Math.round(q*(OVERPLAN[e]||1.1)), pq=fresh+(carry[ck]||0); carry[ck]=Math.max(0,pq-q);
+          const ah=Math.round(q*l.hpu*(SPEED[e]||1)*(.9+rnd()*.2)*4)/4;
+          put(e,d,{type:"P",proj:p.name,act:l.act,ph:Math.round(fresh*l.hpu*4)/4,ah,pq,aq:q}); }
+        else put(e,d,{type:"P",proj:p.name,act:l.act,ph:q,ah:q,pq:null,aq:null}); });
+    }
+  }
+  for (const d of wdList(FIRST,yday)) for (const e of CFG.eng) put(e,d,{type:"N",proj:"Meetings",act:"Daily Standup Meeting",ph:.5,ah:.5,pq:null,aq:null});
+  const remark=(e,d,act,txt)=>{ const r=days[e+"|"+d]&&days[e+"|"+d].rows.find(x=>x.act===act); if(r) r.rem=txt; };
+  remark("Raghul","2026-11-19","Test Case Execution","Teltonika DUT reboots during long runs – OEM ticket raised");
+  remark("Satheesh","2026-11-16","Setup Bringup","AP firmware v2.1 not booting – waiting for vendor image");
+  remark("Mithran","2026-11-17","Test Case Execution","Licence renewal needed by 25 Nov");
+  const plan=(e,proj,act,ph,pq)=>put(e,TODAY,{type:"P",proj,act,ph,ah:null,pq:pq==null?null:pq+(carry[e+"|"+proj+"|"+act]||0),aq:null});
+  plan("Raja","VTD","Test Case Execution",3,4); plan("Raja","VTD","Test Case Documentation",1.5,4); plan("Raja","VTD","Addressing Internal Review Comments",2,10); put("Raja",TODAY,{type:"N",proj:"Meetings",act:"Daily Standup Meeting",ph:.5,ah:null,pq:null,aq:null});
+  plan("Priyanga","VTD","Test Case Creation",5,20); plan("Siva","VTD","Test Case Review",3,6); plan("Siva","VTD","Project Planning/Vendor communication",2);
+  plan("Raghul","VTD","Test Case Execution",4,5); plan("Satheesh","WiFi v1","Setup Bringup",6); plan("Mithran","NetAR","Test Case Execution",4,8); plan("Mithran","NetAR","Test Case Documentation",2,8);
+  return {roles,users,projects,days};
+}
+function load(){ try{ const j=JSON.parse(LS.get(KEY)||"null"); if (j&&j.v===4) return j.db; }catch(e){} return seed(); }
+function persist(){ LS.set(KEY,JSON.stringify({v:4,db:DB})); }
+DB=load();
+$("demo-reset").onclick=()=>{ LS.del(KEY); DB=seed(); persist(); toast("Demo data reset"); if(ME){ ME=DB.users.find(u=>u.u===ME.u)||null; } render(); };
+
+const roleById=id=>DB.roles.find(r=>r.id===id);
+const permsOf=u=>{ const s=new Set(); for (const id of u.roles||[]){ const r=roleById(id); if(!r) continue; for (const p of (r.locked?ALLP:r.perms)) s.add(p); } return s; };
+const can=p=>!!ME&&permsOf(ME).has(p);
+const roleNames=u=>(u.roles||[]).map(id=>roleById(id)?.name).filter(Boolean);
+const eligibleLeads=()=>DB.users.filter(u=>u.eng&&!u.disabled&&(permsOf(u).has("projects.editOwn")||permsOf(u).has("projects.editAll"))).map(u=>u.eng);
+
+/* ---------- auth (demo) ---------- */
+function renderAccounts(){
+  const box=$("demo-acc"); box.replaceChildren();
+  for (const n of ["raja","siva","admin","hari"]){ const u=DB.users.find(x=>x.u===n); if(!u) continue;
+    box.append(el("button",{type:"button",class:"acc",onclick:()=>{ $("li-user").value=u.u; $("li-pass").value="demo"; $("li-btn").focus(); }},el("b",{text:u.u}),el("span",{text:roleNames(u).join(" + ")||"No role"}))); }
+}
+$("login-form").addEventListener("submit",e=>{ e.preventDefault();
+  const u=DB.users.find(x=>x.u===$("li-user").value.trim().toLowerCase());
+  if (!u || $("li-pass").value!=="demo" || u.disabled){ $("li-err").textContent=u&&u.disabled?"This account is disabled. Ask the admin.":"Wrong username or password."; return; }
+  $("li-err").textContent=""; ME=u; $("li-pass").value=""; view=(can("checkin.own")&&u.eng)?"checkin":"dashboard"; target=null; prEng=u.eng&&!can("access.manage")?u.eng:""; render(); toast(`Signed in as ${u.name}`); });
+$("uc-out").onclick=()=>{ ME=null; editing=null; render(); };
+
+/* ---------- navigation ---------- */
+let view="checkin", target=null, wkMon=monday(TODAY), day=TODAY, addType="P", addPick=null, editing=null;
+function tabsFor(){ const t=[]; if ((can("checkin.own")&&ME.eng)||can("checkin.others")) t.push(["checkin","Check-in"]); t.push(["dashboard","Dashboard"]);
+  if (["projects.view","projects.create","projects.editOwn","projects.editAll"].some(can)) t.push(["projects","Projects"]);
+  if (can("team.own")||can("team.all")) t.push(["team","Team status"]); if (can("access.manage")) t.push(["access","Access"]); return t; }
+function render(){
+  $("view-login").hidden=!!ME; $("app").hidden=!ME;
+  $("demo-hint").textContent = ME ? `Signed in as ${ME.name} (${roleNames(ME).join(" + ")||"no role"}). Sign out to try another person.` : "Sign in with any demo account below. Changes are kept in this browser until you reset.";
+  if (!ME){ renderAccounts(); return; }
+  $("uc-name").textContent=ME.name; $("uc-role").replaceChildren(...roleNames(ME).map(n=>el("span",{class:"badge "+(n==="Admin"?"admin":n==="Engineer"?"ok":"warn"),text:n})));
+  const tabs=tabsFor(); if (!tabs.some(t=>t[0]===view)) view=tabs[0][0];
+  $("tabs").replaceChildren(...tabs.map(([v,n])=>el("button",{class:"tab","aria-current":v===view?"page":null,onclick:()=>{ view=v; editing=null; render(); },text:n})));
+  for (const v of ["checkin","dashboard","projects","team","access"]) $("view-"+v).hidden = v!==view;
+  ({checkin:renderCheckin,dashboard:renderDash,projects:renderProjects,team:renderTeam,access:renderAccess})[view]();
+}
+
+/* ---------- records ---------- */
+function records(){ const out=[]; for (const d of Object.values(DB.days)) for (const r of d.rows) out.push({date:d.date,eng:d.eng,wk:monday(d.date),type:r.type,proj:r.proj,act:r.act,unit:r.type==="P"?unitOf(r.act):"",ph:+r.ph||0,ah:+r.ah||0,pq:+r.pq||0,aq:+r.aq||0,rem:r.rem||"",filled:r.ah!=null&&r.ah!==""}); addCarry(out); return out; }
+function addCarry(out){ // presentation-time fix: a count missed yesterday and re-planned today is not new plan
+  const g={}; for (const r of out){ r.carry=0; r.npq=r.pq; if(r.unit) (g[r.eng+"|"+r.proj+"|"+r.act]=g[r.eng+"|"+r.proj+"|"+r.act]||[]).push(r); }
+  for (const L of Object.values(g)){ L.sort((a,b)=>a.date<b.date?-1:1); for (let i=1;i<L.length;i++){ const prev=L[i-1]; const c=Math.max(0,prev.pq-prev.aq); L[i].carry=Math.min(c,L[i].pq); L[i].npq=L[i].pq-L[i].carry; } } }
+const estHpu=(proj,act)=>{ const p=DB.projects.find(x=>x.name===proj); const l=p&&p.scope.find(x=>x.act===act); return l&&l.hpu?l.hpu:null; };
+
+/* ---------- project maths ---------- */
+function calc(p,R){
+  R=R||records(); const PR=R.filter(r=>r.type==="P"&&r.proj===p.name);
+  const lines=p.scope.map(l=>{ const L=PR.filter(r=>r.act===l.act); const hrs=L.reduce((a,r)=>a+r.ah,0);
+    if (l.qty!=null){ const done=L.reduce((a,r)=>a+r.aq,0); const est=l.qty*l.hpu; return {...l,counted:true,done,hrs,est,earned:Math.min(done,l.qty)*l.hpu,pct:l.qty?Math.min(1,done/l.qty):0}; }
+    const est=+l.hrs||0; const earned=l.complete?est:Math.min(hrs,est); return {...l,counted:false,done:hrs,hrs,est,earned,pct:est?earned/est:0}; });
+  const est=lines.reduce((a,l)=>a+l.est,0), earned=lines.reduce((a,l)=>a+l.earned,0), progress=est?earned/est:0;
+  const totalWd=workdays(p.start,p.end), gone=Math.min(totalWd,workdays(p.start,add(TODAY,-1))), elapsed=totalWd?gone/totalWd:0;
+  const hrs=PR.reduce((a,r)=>a+r.ah,0); const speed=earned?hrs/earned:1;
+  const teamHpw=p.res.filter(r=>!r.to||r.to>=TODAY).reduce((a,r)=>a+(+r.hpw||0),0);
+  const forecast=progress>=1?TODAY:teamHpw?addWorkdays(TODAY,Math.ceil((est-earned)*speed/teamHpw*5)):null;
+  const gap=progress-elapsed;
+  const status=progress>=1?{t:"Done",c:"good"}:gap>=.05?{t:"Ahead",c:"good"}:gap>=-.05?{t:"On track",c:"good"}:gap>=-.15?{t:"At risk",c:"warn"}:{t:"Behind",c:"bad"};
+  const dates={best:addWorkdays(p.start,p.best),avg:addWorkdays(p.start,p.avg),worst:addWorkdays(p.start,p.worst)};
+  const phases=PHASES.map(ph=>{ const L=lines.filter(l=>ph.acts.includes(l.act)); const e=L.reduce((a,l)=>a+l.est,0); return {ph,lines:L,est:e,pct:e?L.reduce((a,l)=>a+l.earned,0)/e:0}; }).filter(x=>x.lines.length);
+  return {lines,phases,est,earned,progress,elapsed,gone,totalWd,hrs,speed,forecast,status,dates,teamHpw};
+}
+
+/* ---------- DASHBOARD ---------- */
+function kpi(k,v,sub,ratio,extra){ return el("div",{class:"kpi"},el("span",{class:"k",text:k}),el("span",{class:"v num"},v," ",el("small",{text:sub})),ratio==null?null:el("div",{class:"meter"},el("i",{style:`width:${Math.min(100,Math.round(ratio*100))}%`})),extra||null); }
+function renderDash(){
+  $("asof").textContent=`As of ${short(TODAY)} 2026 · ${weekLabel(monday(TODAY))}`;
+  const R=records(); const C=DB.projects.map(p=>[p,calc(p,R)]); const wk=monday(TODAY); const W=R.filter(r=>r.wk===wk);
+  const avg=C.length?C.reduce((a,[,c])=>a+c.progress,0)/C.length:0; const attn=C.filter(([,c])=>["Behind","At risk"].includes(c.status.t)).length;
+  const sumq=acts=>W.filter(r=>acts.includes(r.act)).reduce((a,r)=>a+r.aq,0);
+  const logged=new Set(R.filter(r=>r.date===TODAY&&r.ah>0).map(r=>r.eng)).size;
+  $("summary").replaceChildren(kpi("Active projects",String(DB.projects.length),"",null),kpi("Average progress",Math.round(avg*100)+"%","across projects",avg),
+    kpi("Need attention",String(attn),attn===1?"project at risk or behind":"projects at risk or behind",null),kpi("TCs executed this week",fmt(sumq(["Test Case Execution"]),0),`· ${fmt(sumq(["Test Case Documentation"]),0)} documented`,null),
+    kpi("Logged today",`${logged}`,`/ ${CFG.eng.length} engineers`,logged/CFG.eng.length));
+  const g=$("pgrid"); g.replaceChildren();
+  for (const [p,c] of C){
+    const col=c.status.c==="good"?"var(--good)":c.status.c==="warn"?"var(--warn)":"var(--bad)";
+    const phaseRows=c.phases.map(x=>{ const sub=x.lines.map(l=>l.counted?`${fmt(l.done,0)}/${fmt(l.qty,0)} ${unitOf(l.act)}${l.act==="Test Case Documentation"?" doc":""}`:`${fmt(l.hrs)}/${fmt(l.est)} h${l.complete?" ✓":""}`).join(" · ");
+      return el("div",{class:"phase"},el("span",{class:"pn",text:x.ph.name}),el("span",{class:"pp",text:Math.round(x.pct*100)+"%"}),el("span",{class:"lb"},el("i",{class:x.pct>=1?"done":"",style:`width:${x.pct*100}%`})),el("span",{class:"sub",text:sub})); });
+    const det=el("details",{class:"details"},el("summary",{text:"All scope lines"}),el("div",{class:"lines"},...c.lines.map(l=>el("div",{class:"line"},el("span",{class:"lt",title:l.act,text:lab(l.act)}),el("span",{class:"lv",text:l.counted?`${fmt(l.done,0)} / ${fmt(l.qty,0)} ${unitOf(l.act)}`:`${fmt(l.hrs)} / ${fmt(l.est)} h${l.complete?" ✓":""}`}),el("span",{class:"lb"},el("i",{class:l.pct>=1?"done":"",style:`width:${l.pct*100}%`}))))));
+    const sched=el("div",{class:"sched"},...[["Best",c.dates.best],["Avg",c.dates.avg],["Worst",c.dates.worst]].map(([k,d])=>el("span",{class:c.forecast&&c.forecast<=d?"hit":""},`${k} ${short(d)}`)));
+    g.append(el("div",{class:"pcard"},
+      el("div",{class:"pc-head"},el("div",{},el("h3",{text:p.name}),el("span",{class:"cat",text:`${p.cat} · Lead: ${p.lead}`})),el("span",{class:"pill "+c.status.c,text:c.status.t})),
+      el("div",{class:"bigp"},el("div",{class:"pct num",style:`color:${col}`},String(Math.round(c.progress*100)),el("small",{text:"%"})),el("div",{class:"what"},`${fmt(c.earned,0)} of ${fmt(c.est,0)} estimated hours done`,el("br"),`Day ${c.gone} of ${c.totalWd} working days`)),
+      el("div",{class:"bars"},
+        el("div",{class:"bar2"},el("span",{text:"Work done"}),el("span",{class:"tr"},el("i",{style:`width:${c.progress*100}%;background:${col}`})),el("span",{class:"num",text:Math.round(c.progress*100)+"%"})),
+        el("div",{class:"bar2"},el("span",{text:"Time gone"}),el("span",{class:"tr"},el("i",{style:`width:${c.elapsed*100}%;background:var(--plan)`})),el("span",{class:"num",text:Math.round(c.elapsed*100)+"%"}))),
+      el("div",{class:"lines"},...phaseRows), det,
+      el("div",{class:"pfoot"},
+        el("div",{},el("span",{class:"k",text:"Plan"}),el("span",{class:"v",text:`${short(p.start)} → ${short(p.end)}`})),
+        el("div",{},el("span",{class:"k",text:"Forecast finish"}),el("span",{class:"v",style:c.forecast&&c.forecast>p.end?"color:var(--bad)":"",text:c.forecast?short(c.forecast):"–"})),
+        el("div",{},el("span",{class:"k",text:"Hours logged"}),el("span",{class:"v",text:`${fmt(c.hrs)} h · ${fmt(c.speed,2)}× estimate`})),
+        el("div",{},el("span",{class:"k",text:"Schedule (best / avg / worst)"}),sched),
+        el("div",{style:"grid-column:1/-1"},el("span",{class:"k",text:"Team"}),el("div",{class:"chips"},...p.res.map(r=>el("span",{class:"chip2"},el("b",{text:r.eng}),` ${r.hpw} h/wk`))))),
+      p.dep?el("div",{class:"hint",text:`Dependency: ${p.dep}`}):null));
+  }
+  renderProd(R);
+}
+
+/* ---------- interactive engineer productivity ---------- */
+let prEng="", prProj="", prPeriod="all", prWeek=monday(TODAY), prMetric="hours", cmpMetric="tcs";
+const weeksAll=()=>{ const o=[]; for(let w=FIRST;w<=monday(TODAY);w=add(w,7)) o.push(w); return o; };
+$("pr-eng").onchange=e=>{prEng=e.target.value;renderProd();}; $("pr-proj").onchange=e=>{prProj=e.target.value;renderProd();};
+$("pr-week").onchange=e=>{prWeek=e.target.value;renderProd();};
+$("pr-all").onclick=()=>{prPeriod="all";renderProd();}; $("pr-wk").onclick=()=>{prPeriod="week";renderProd();};
+document.querySelectorAll("#prod .panel-h .seg button").forEach(b=>b.onclick=()=>{prMetric=b.dataset.m;renderProd();});
+const counted=(rows,acts)=>rows.filter(r=>r.unit&&(!acts||acts.includes(r.act)));
+const isPast=r=>r.date<TODAY||r.filled;
+function summarise(rows){ // rows: project rows already filtered
+  const P=rows.filter(isPast); const tc=counted(P,Object.keys(TC_ACTS)), cl=P.filter(r=>r.unit==="Clauses");
+  const h=P.reduce((a,r)=>a+r.ah,0), ph=P.reduce((a,r)=>a+r.ph,0);
+  const by=act=>{ const X=P.filter(r=>r.act===act); const q=X.reduce((a,r)=>a+r.aq,0),hh=X.reduce((a,r)=>a+r.ah,0),est=X.reduce((a,r)=>a+r.aq*(estHpu(r.proj,r.act)||0),0); return {q,h:hh,hpu:q?hh/q:null,est:q?est/q:null}; };
+  const cq=counted(P).reduce((a,r)=>a+r.aq,0), cpq=counted(P).reduce((a,r)=>a+r.npq,0), carried=counted(P).reduce((a,r)=>a+r.carry,0);
+  return {h,ph,created:by("Test Case Creation"),executed:by("Test Case Execution"),documented:by("Test Case Documentation"),
+    clauses:{q:cl.reduce((a,r)=>a+r.aq,0),h:cl.reduce((a,r)=>a+r.ah,0)},tcq:tc.reduce((a,r)=>a+r.aq,0),tch:tc.reduce((a,r)=>a+r.ah,0),tcest:tc.reduce((a,r)=>a+r.aq*(estHpu(r.proj,r.act)||0),0),
+    tcpq:tc.reduce((a,r)=>a+r.npq,0),cq,cpq,carried};
+}
+function renderProd(R){
+  R=R||records();
+  $("pr-eng").replaceChildren(el("option",{value:"",text:"All engineers"}),...CFG.eng.map(e=>el("option",{value:e,text:e}))); $("pr-eng").value=prEng;
+  $("pr-proj").replaceChildren(el("option",{value:"",text:"All projects"}),...DB.projects.map(p=>el("option",{value:p.name,text:p.name}))); $("pr-proj").value=prProj;
+  const proj=DB.projects.find(p=>p.name===prProj);
+  const wks=weeksAll().filter(w=>!proj||(add(w,6)>=proj.start&&w<=proj.end));
+  if (!wks.includes(prWeek)) prWeek=wks[wks.length-1];
+  $("pr-week").replaceChildren(...wks.map(w=>el("option",{value:w,text:`${weekLabel(w)} (${short(w)})`}))); $("pr-week").value=prWeek;
+  $("pr-all").textContent=prProj?"Whole project":"All to date";
+  $("pr-all").setAttribute("aria-pressed",String(prPeriod==="all")); $("pr-wk").setAttribute("aria-pressed",String(prPeriod==="week")); $("pr-week-f").hidden=prPeriod!=="week";
+  document.querySelectorAll("#prod .panel-h .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===prMetric)));
+  const base=R.filter(r=>r.type==="P"&&(!prProj||r.proj===prProj)&&(!prEng||r.eng===prEng));
+  const inPeriod=base.filter(r=>prPeriod==="all"||r.wk===prWeek);
+  const who=prEng||"All engineers", what=prProj||"all projects", when=prPeriod==="all"?(prProj?"whole project to date":"all weeks to date"):weekLabel(prWeek);
+  $("pr-cap").textContent=`${who} · ${what} · ${when}. Change the engineer, project or week – everything below follows. Click a week in the chart to zoom into it.`;
+  const S=summarise(inPeriod);
+  const tcTile=(k,o)=>kpi(k,fmt(o.q,0),o.q?`TCs · ${fmt(o.hpu,2)} h each`:"TCs",null,o.q&&o.est?el("span",{class:"hint "+(o.hpu>o.est*1.1?"tslow":o.hpu<=o.est?"tfast":""),text:`estimate ${fmt(o.est,2)} h`}):null);
+  $("pr-kpis").replaceChildren(
+    kpi("Project hours",fmt(S.h),`of ${fmt(S.ph)} h planned`,S.ph?S.h/S.ph:null),
+    tcTile("TCs created",S.created),tcTile("TCs executed",S.executed),tcTile("TCs documented",S.documented),
+    kpi("Clauses",fmt(S.clauses.q,0),S.clauses.q?`reviewed / addressed · ${fmt(S.clauses.h/S.clauses.q,2)} h each`:"reviewed / addressed",null),
+    kpi("Plan vs actual (counts)",S.cpq?pct(S.cq,S.cpq):"–",S.cpq?`${fmt(S.cq,0)} done of ${fmt(S.cpq,0)} new planned (${fmt(S.carried,0)} carried-over not counted again)`:"no counted plan",S.cpq?S.cq/S.cpq:null));
+  // weekly series
+  const series=wks.map(w=>{ const X=base.filter(r=>r.wk===w&&isPast(r)); let p,a,c=0;
+    if (prMetric==="hours"){ p=X.reduce((s,r)=>s+r.ph,0); a=X.reduce((s,r)=>s+r.ah,0); }
+    else { const U=X.filter(r=>r.unit===(prMetric==="tcs"?"TCs":"Clauses")); p=U.reduce((s,r)=>s+r.npq,0); a=U.reduce((s,r)=>s+r.aq,0); c=U.reduce((s,r)=>s+r.carry,0); }
+    return {w,p,a,c}; });
+  const unit=prMetric==="hours"?"h":prMetric==="tcs"?"TCs":"clauses";
+  drawWeekly(series,unit);
+  const tp=series.reduce((s,x)=>s+x.p,0), ta=series.reduce((s,x)=>s+x.a,0);
+  $("pr-chart-note").textContent=tp?`Overall ${pct(ta,tp)} of plan`:"";
+  const t=$("pr-wtbl"); t.replaceChildren(el("thead",{},el("tr",{},...["Week",`Planned ${unit}`,`Actual ${unit}`,"Achieved",unit==="h"?"":"Carried over (excluded)"].map((h,i)=>el("th",{class:i?"n":"",text:h})))),
+    el("tbody",{},...series.map(x=>el("tr",{class:prPeriod==="week"&&x.w===prWeek?"selw":""},el("td",{text:weekLabel(x.w)}),el("td",{class:"n",text:fmt(x.p)}),el("td",{class:"n",text:fmt(x.a)}),el("td",{class:"n",text:pct(x.a,x.p)}),el("td",{class:"n",text:unit==="h"?"":fmt(x.c,0)})))));
+  // right panel
+  const right=$("pr-right"); right.replaceChildren();
+  if (!prEng) renderCompare(right,inPeriod); else renderActs(right,inPeriod);
+}
+function niceMax(v){ if(v<=0) return 1; const e=Math.pow(10,Math.floor(Math.log10(v))); for (const m of [1,2,2.5,5,10]) if (m*e>=v) return m*e; return 10*e; }
+function barPath(x,y,w,h){ if(h<=0) return ""; const r=Math.min(4,w/2,h); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; }
+function drawWeekly(series,unit){
+  const box=$("pr-chart"); box.replaceChildren();
+  const old=box.parentElement.querySelector(".ctip"); if(old) old.remove();
+  const tip=el("div",{class:"ctip",hidden:true}); box.parentElement.append(tip);
+  const W=600,H=262,m={l:44,r:8,t:24,b:44}; const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const max=niceMax(Math.max(1,...series.flatMap(x=>[x.p,x.a]))*1.05); const y=v=>m.t+ih-(v/max)*ih;
+  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Weekly planned versus actual ${unit}`});
+  for (let i=0;i<=4;i++){ const v=max*i/4, yy=y(v); svg.append(sv("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,style:`stroke:var(--line);stroke-width:1${i?";stroke-dasharray:2 3":""}`}),sv("text",{x:m.l-6,y:yy+4,"text-anchor":"end","font-size":"11",style:"fill:var(--muted);font-family:var(--f-mono)",text:fmt(v,max<10?1:0)})); }
+  const gw=iw/series.length, bw=Math.min(30,(gw-20)/2);
+  series.forEach((x,i)=>{ const cx=m.l+gw*i+gw/2, sel=prPeriod==="week"&&x.w===prWeek;
+    const g=sv("g",{class:"grp",tabindex:"0",role:"button","aria-label":`${weekLabel(x.w)}: planned ${fmt(x.p)} ${unit}, actual ${fmt(x.a)} ${unit}, ${pct(x.a,x.p)} achieved`});
+    g.append(sv("rect",{class:"hit",x:m.l+gw*i+3,y:m.t,width:gw-6,height:ih,rx:6,style:`fill:${sel?"var(--accent-soft)":"transparent"}`}));
+    g.append(sv("path",{d:barPath(cx-bw-1,y(x.p),bw,m.t+ih-y(x.p)),style:"fill:var(--c-plan)"}),sv("path",{d:barPath(cx+1,y(x.a),bw,m.t+ih-y(x.a)),style:"fill:var(--c-act)"}));
+    g.append(sv("text",{x:cx,y:H-m.b+16,"text-anchor":"middle","font-size":"11.5",style:`fill:var(--ink);font-weight:${sel?700:500}`,text:weekShort(x.w)}),
+             sv("text",{x:cx,y:H-m.b+31,"text-anchor":"middle","font-size":"11",style:`fill:${x.p&&x.a/x.p<.9?"var(--bad)":"var(--muted)"};font-family:var(--f-mono)`,text:x.p?pct(x.a,x.p):""}));
+    const show=()=>{ tip.replaceChildren(el("b",{text:weekLabel(x.w)}),el("br"),el("span",{class:"sw",style:"background:var(--c-plan)"}),`Planned ${fmt(x.p)} ${unit}`,el("br"),el("span",{class:"sw",style:"background:var(--c-act)"}),`Actual ${fmt(x.a)} ${unit}`,el("br"),`Achieved ${pct(x.a,x.p)}`,x.c?el("br"):null,x.c?`Carried over, not counted again: ${fmt(x.c,0)}`:null);
+      tip.hidden=false; const bx=box.getBoundingClientRect(), pr=box.parentElement.getBoundingClientRect(); const sc=bx.width/W;
+      let left=bx.left-pr.left+cx*sc+12; if (left+170>pr.width) left=bx.left-pr.left+cx*sc-180; tip.style.left=left+"px"; tip.style.top=(bx.top-pr.top+m.t*sc+10)+"px"; };
+    g.addEventListener("mouseenter",show); g.addEventListener("focus",show); g.addEventListener("mouseleave",()=>tip.hidden=true); g.addEventListener("blur",()=>tip.hidden=true);
+    const pick=()=>{ if(prPeriod==="week"&&prWeek===x.w) prPeriod="all"; else { prPeriod="week"; prWeek=x.w; } renderProd(); };
+    g.addEventListener("click",pick); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
+    svg.append(g); });
+  svg.append(sv("text",{x:m.l-6,y:11,"text-anchor":"end","font-size":"11",style:"fill:var(--muted)",text:unit}));
+  box.append(svg);
+}
+const CMP=[["tcs","TCs done"],["hours","Hours"],["hpu","Hours per TC"],["plan","Plan achieved"]];
+function renderCompare(box,rows){
+  const seg=el("div",{class:"seg",role:"group","aria-label":"Compare by"},...CMP.map(([k,n])=>el("button",{"aria-pressed":String(k===cmpMetric),text:n,onclick:()=>{cmpMetric=k;renderProd();}})));
+  const data=CFG.eng.map(e=>{ const S=summarise(rows.filter(r=>r.eng===e));
+    if (cmpMetric==="tcs") return {e,v:S.tcq,txt:fmt(S.tcq,0),sub:"TCs"};
+    if (cmpMetric==="hours") return {e,v:S.h,txt:fmt(S.h),sub:"h"};
+    if (cmpMetric==="hpu") return {e,v:S.tcq?S.tch/S.tcq:0,est:S.tcq?S.tcest/S.tcq:null,txt:S.tcq?fmt(S.tch/S.tcq,2):"–",sub:S.tcq?`est ${fmt(S.tcest/S.tcq,2)}`:""};
+    return {e,v:S.cpq?S.cq/S.cpq:0,txt:S.cpq?pct(S.cq,S.cpq):"–",sub:S.cpq?`${fmt(S.cq,0)}/${fmt(S.cpq,0)}`:"",ref:1}; });
+  data.sort((a,b)=>b.v-a.v);
+  const max=Math.max(cmpMetric==="plan"?1:0,...data.map(d=>Math.max(d.v,d.est||0)))*1.05||1;
+  const note={tcs:"Created + executed + documented.",hours:"Actual hours on project work.",hpu:"Actual hours per TC (all TC activities). The dark tick is the lead's estimate for the same mix – a bar past it is slower than planned.",plan:"Counts done ÷ new counts planned (yesterday's shortfall re-planned today is not counted twice). The dark tick is 100%."}[cmpMetric];
+  box.append(el("div",{class:"panel-h"},el("h4",{text:"Compare engineers"}),seg),el("p",{class:"hint",style:"margin:0 0 8px",text:note+" Click a name to open that engineer."}),
+    el("div",{class:"cmp"},...data.map(d=>el("button",{class:"cmprow",onclick:()=>{prEng=d.e;renderProd();window.requestAnimationFrame(()=>$("prod").scrollIntoView({block:"start"}));},"aria-label":`${d.e}: ${d.txt} ${d.sub}`},
+      el("b",{text:d.e}),el("span",{class:"tr3"},el("i",{style:`width:${d.v/max*100}%`}),d.est?el("s",{style:`left:${d.est/max*100}%`}):null,d.ref?el("s",{style:`left:${d.ref/max*100}%`}):null),
+      el("span",{class:"val"},d.txt," ",el("small",{text:d.sub}))))));
+}
+function renderActs(box,rows){
+  const P=rows.filter(isPast); const keys=[...new Set(P.map(r=>r.proj+"|"+r.act))];
+  const data=keys.map(k=>{ const [proj,act]=k.split("|"); const X=P.filter(r=>r.proj===proj&&r.act===act); const q=X.reduce((a,r)=>a+r.aq,0),pq=X.reduce((a,r)=>a+r.npq,0),h=X.reduce((a,r)=>a+r.ah,0),ph=X.reduce((a,r)=>a+r.ph,0); return {proj,act,unit:unitOf(act),q,pq,h,ph,hpu:q?h/q:null,est:estHpu(proj,act)}; })
+    .sort((a,b)=>PHASES.findIndex(p=>p.acts.includes(a.act))-PHASES.findIndex(p=>p.acts.includes(b.act))||b.h-a.h);
+  box.append(el("div",{class:"panel-h"},el("h4",{text:`${prEng} – by activity`}),el("button",{class:"btn",text:"← All engineers",onclick:()=>{prEng="";renderProd();}})));
+  if (!data.length){ box.append(el("p",{class:"hint",text:"Nothing logged for this selection."})); return; }
+  box.append(el("div",{class:"tbl"},el("table",{class:"ptbl"},el("thead",{},el("tr",{},...["Activity","Done / planned","Hours","h each","Estimate"].map((h,i)=>el("th",{class:i?"n":"",text:h})))),
+    el("tbody",{},...data.map(d=>el("tr",{},el("td",{},lab(d.act),prProj?null:el("div",{class:"hint",text:d.proj})),
+      el("td",{class:"n",text:d.unit?`${fmt(d.q,0)} / ${fmt(d.pq,0)} ${d.unit}`:"–"}),el("td",{class:"n",text:`${fmt(d.h)} / ${fmt(d.ph)}`}),
+      el("td",{class:"n "+(d.hpu&&d.est?(d.hpu>d.est*1.1?"tslow":d.hpu<=d.est?"tfast":""):""),text:d.hpu?fmt(d.hpu,2):"–"}),el("td",{class:"n",text:d.est?fmt(d.est,2):"–"})))))) ,
+    el("p",{class:"hint",style:"margin:8px 0 0",text:"Hours shown as actual / planned. Green = at or under the lead's estimate per unit, red = more than 10% over."}));
+}
+
+/* ---------- CHECK-IN ---------- */
+function dayDoc(d){ return DB.days[target+"|"+d] || {date:d,eng:target,rows:[]}; }
+function setDay(d,rows){ const k=target+"|"+d; if(rows.length) DB.days[k]={date:d,eng:target,rows}; else delete DB.days[k]; persist(); $("savestate").textContent="Saved"; renderCheckin(); }
+$("wk-prev").onclick=()=>{ wkMon=add(wkMon,-7); day=wkMon; renderCheckin(); }; $("wk-next").onclick=()=>{ wkMon=add(wkMon,7); day=wkMon; renderCheckin(); };
+function ringSVG(plan,actual){ const r=38,c=2*Math.PI*r,goal=Math.max(plan,8),pa=Math.min(1,plan/goal),aa=Math.min(1,actual/goal);
+  return `<circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--line)" stroke-width="9"/><circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--plan)" stroke-width="9" stroke-dasharray="${c*pa} ${c}" transform="rotate(-90 46 46)" stroke-linecap="round"/><circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--good)" stroke-width="5" stroke-dasharray="${c*aa} ${c}" transform="rotate(-90 46 46)" stroke-linecap="round"/><text x="46" y="45" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--ink);font-family:var(--f-mono)">${fmt(actual)}</text><text x="46" y="61" text-anchor="middle" font-size="10" style="fill:var(--muted);font-family:var(--f-body)">of ${fmt(plan)} h</text>`; }
+function renderCheckin(){
+  const others=can("checkin.others");
+  if (!others) target=ME.eng; else if (!target) target=ME.eng||CFG.eng[0];
+  const who=$("who"); who.replaceChildren();
+  if (others){ const sel=el("select",{id:"target-select","aria-label":"Logging for"},...CFG.eng.map(n=>el("option",{value:n,text:n}))); sel.value=target; sel.onchange=()=>{ target=sel.value; renderCheckin(); };
+    who.append(el("div",{class:"idcard"},el("div",{class:"idrow"},el("b",{text:"Logging for"}),sel),el("p",{text:"Your role lets you correct anyone's day."}))); }
+  else who.append(el("div",{class:"idcard"},el("div",{class:"idrow"},el("b",{text:`Hi ${ME.name}`})),el("p",{text:"Fill in what you actually did today – plan hours were set in the morning. Hours and counts go straight to the project progress."})));
+  $("wk-label").textContent=weekLabel(wkMon);
+  const days=$("days"); days.replaceChildren();
+  for (let i=0;i<7;i++){ const s=add(wkMon,i); const rows=dayDoc(s).rows; const p=rows.reduce((a,r)=>a+(+r.ph||0),0),a=rows.reduce((x,r)=>x+(+r.ah||0),0);
+    days.append(el("button",{class:"day"+(s===TODAY?" today":""),"aria-pressed":String(s===day),onclick:()=>{day=s;renderCheckin();}},el("span",{class:"dn",text:DN[i]}),el("span",{class:"dd",text:pd(s).getUTCDate()}),el("span",{class:"fill"},el("i",{style:`width:${p>0?Math.min(100,a/p*100):(a>0?100:0)}%`})))); }
+  const rows=dayDoc(day).rows; const plan=rows.reduce((a,r)=>a+(+r.ph||0),0),act=rows.reduce((a,r)=>a+(+r.ah||0),0);
+  $("ring").innerHTML=ringSVG(plan,act); $("day-title").textContent=(day===TODAY?"Today · ":"")+longDay(day);
+  $("day-sub").textContent=!rows.length?"Nothing logged yet. Add what you plan to work on.":act===0?`${fmt(plan)} h planned across ${rows.length} activities. Fill actual hours as you go.`:act>=plan?`${fmt(act)} h done of ${fmt(plan)} h planned. Day on track.`:`${fmt(act)} h done of ${fmt(plan)} h planned · ${fmt(plan-act)} h to go.`;
+  const box=$("entries"); box.replaceChildren(); rows.forEach((r,i)=>box.append(entryCard(r,i))); renderAdd();
+}
+function entryCard(r,i){
+  const unit=r.type==="P"?unitOf(r.act):"";
+  const upd=(k,v)=>{ const rows=dayDoc(day).rows.map(x=>({...x})); rows[i][k]=v; setDay(day,rows); };
+  const stepper=(label,k,step,cls)=>{ const inp=el("input",{type:"number",step:String(step),min:"0",value:r[k]==null||r[k]===""?"":Math.round(+r[k]*100)/100,"aria-label":label,id:`e-${i}-${k}`});
+    inp.onchange=()=>upd(k,inp.value===""?null:Math.max(0,+inp.value)); const bump=d=>upd(k,Math.max(0,Math.round(((+r[k]||0)+d)*100)/100));
+    return el("div",{class:"stepper "+(cls||"")},el("span",{class:"sl",text:label}),el("div",{class:"ctl"},el("button",{"aria-label":"Less "+label,onclick:()=>bump(-step),text:"−"}),inp,el("button",{"aria-label":"More "+label,onclick:()=>bump(step),text:"+"}))); };
+  const note=el("textarea",{class:"note",rows:"1",placeholder:"Remark or blocker (optional)",id:`e-${i}-rem`}); note.value=r.rem||""; note.onchange=()=>upd("rem",note.value.trim());
+  const st=el("div",{class:"steppers"},stepper("Plan h","ph",.5),stepper("Actual h","ah",.5,"actual")); if (unit) st.append(stepper("Plan "+unit,"pq",1),stepper("Actual "+unit,"aq",1,"actual"));
+  let carryNote=null;
+  if (unit && +r.pq>0){ let d=add(day,-1), prev=null; for(let k=0;k<14&&!prev;k++,d=add(d,-1)){ const x=(DB.days[target+"|"+d]||{rows:[]}).rows.find(y=>y.proj===r.proj&&y.act===r.act); if(x) prev={d,x}; }
+    const c=prev?Math.min(+r.pq,Math.max(0,(+prev.x.pq||0)-(+prev.x.aq||0))):0;
+    if (c) carryNote=el("div",{class:"hint",style:"margin-top:-2px"},(+r.pq-c>0?`Plan includes ${fmt(c,0)} ${unit} carried over from ${longDay(prev.d)}, so the dashboard counts only the ${fmt(+r.pq-c,0)} new.`:`All ${fmt(+r.pq,0)} planned ${unit} are carried over from ${longDay(prev.d)}, so none count as new plan.`)); }
+  return el("div",{class:"entry"},el("div",{class:"entry-head"},el("span",{class:"tag"+(r.type==="N"?" np":""),text:r.type==="P"?phaseOf(r.act).name.split(" (")[0].split(" &")[0]:"Non-project"}),
+    el("div",{class:"entry-title"},el("b",{text:r.proj}),el("span",{text:lab(r.act)},unit?el("span",{class:"unitbadge",text:unit}):null)),
+    el("button",{class:"x","aria-label":"Remove activity",text:"✕",onclick:()=>setDay(day,dayDoc(day).rows.filter((_,j)=>j!==i))})),st,carryNote,note);
+}
+function addRow(type,proj,act){ const rows=[...dayDoc(day).rows]; if(rows.some(x=>x.type===type&&x.proj===proj&&x.act===act)){toast("Already on this day");return;}
+  rows.push({id:Math.random().toString(36).slice(2,9),type,proj,act,ph:1,ah:null,pq:null,aq:null,rem:""}); setDay(day,rows); closeAdd(); toast(`Added ${lab(act)}`); }
+function closeAdd(){ addPick=null; $("add-body").hidden=true; $("add-open").hidden=false; $("add").classList.remove("open"); }
+$("add-open").onclick=()=>{ $("add-body").hidden=false; $("add-open").hidden=true; $("add").classList.add("open"); renderAdd(); };
+$("add-cancel").onclick=closeAdd; $("type-p").onclick=()=>{addType="P";addPick=null;renderAdd();}; $("type-n").onclick=()=>{addType="N";addPick=null;renderAdd();};
+function renderAdd(){
+  if ($("add-body").hidden) return; const P=addType==="P"; $("type-p").setAttribute("aria-pressed",String(P)); $("type-n").setAttribute("aria-pressed",String(!P));
+  $("pick1-h").textContent=P?"Project – yours first":"Group"; const p1=$("pick1"); p1.replaceChildren();
+  if (P){ const mine=DB.projects.filter(p=>p.res.some(r=>r.eng===target)), other=DB.projects.filter(p=>!mine.includes(p));
+    for (const p of [...mine,...other]) p1.append(el("button",{class:"tile","aria-pressed":String(addPick===p.name),onclick:()=>{addPick=p.name;renderAdd();}},p.name,el("small",{text:mine.includes(p)?"On your team":p.cat}))); }
+  else for (const g of CFG.np) p1.append(el("button",{class:"tile","aria-pressed":String(addPick===g.name),onclick:()=>{addPick=g.name;renderAdd();}},g.name));
+  const p2=$("pick2"); p2.replaceChildren(); $("pick2-h").hidden=!addPick; if(!addPick) return;
+  if (P){ const p=DB.projects.find(x=>x.name===addPick); $("pick2-h").textContent="Activity – from the project's scope";
+    for (const a of p.scope.map(l=>l.act)) p2.append(el("button",{class:"tile",onclick:()=>addRow("P",p.name,a)},lab(a),unitOf(a)?el("span",{class:"unitbadge",text:unitOf(a)}):null,el("span",{class:"tg",text:phaseOf(a).name})));
+    if (!p.scope.length) p2.append(el("span",{class:"hint",text:"This project has no scope lines yet."})); }
+  else { $("pick2-h").textContent="Activity"; for (const a of ((CFG.np.find(g=>g.name===addPick)||{}).acts||[])) p2.append(el("button",{class:"tile",onclick:()=>addRow("N",addPick,a)},a)); }
+}
+$("copy-prev").onclick=()=>{ let d=add(day,-1); for(let i=0;i<10&&!dayDoc(d).rows.length;i++) d=add(d,-1); const src=dayDoc(d).rows; if(!src.length){toast("No earlier day to copy");return;}
+  const rows=[...dayDoc(day).rows]; let n=0; for (const r of src) if(!rows.some(x=>x.type===r.type&&x.proj===r.proj&&x.act===r.act)){ rows.push({...r,id:Math.random().toString(36).slice(2,9),ah:null,aq:null,rem:""}); n++; }
+  setDay(day,rows); toast(n?`Copied ${n} from ${longDay(d)}`:"Already copied"); };
+$("done-day").onclick=()=>{ const rows=dayDoc(day).rows; const miss=rows.filter(r=>r.ah==null||r.ah==="").length; if(miss){toast(`${miss} ${miss===1?"activity has":"activities have"} no actual hours yet`);return;}
+  const nc=rows.filter(r=>r.type==="P"&&unitOf(r.act)&&+r.ah>0&&!(+r.aq>0)).length; if(nc){toast(`Add the count (TCs / clauses) for ${nc} counted ${nc===1?"activity":"activities"}`);return;}
+  const a=rows.reduce((x,r)=>x+(+r.ah||0),0); toast(`Day wrapped – ${fmt(a)} h logged. It's on the dashboard now.`); };
+
+/* ---------- PROJECTS ---------- */
+const canEditProject=p=>can("projects.editAll")||(can("projects.editOwn")&&p.lead===ME.eng);
+$("p-new").onclick=()=>{ const leads=eligibleLeads(); const mine=ME.eng&&leads.includes(ME.eng)?ME.eng:leads[0]||CFG.eng[0];
+  editing={id:null,name:"",cat:CFG.cats[0],lead:can("projects.editAll")?mine:ME.eng,start:"2026-11-23",end:"2027-01-29",best:"",avg:"",worst:"",dep:"",scope:defaultScope(CFG.cats[0]),res:ME.eng?[{eng:ME.eng,hpw:"",from:"2026-11-23",to:"2027-01-29"}]:[]}; renderProjects(); };
+function defaultScope(cat){ return actsForCat(cat).filter(a=>phaseOf(a).id!=="other").map(a=>unitOf(a)?{act:a,qty:"",hpu:"",on:false}:{act:a,hrs:"",complete:false,on:false}); }
+function renderProjects(){
+  $("p-new").hidden=!can("projects.create");
+  const R=records(); const list=$("plist"); list.replaceChildren();
+  for (const p of DB.projects){ const c=calc(p,R);
+    list.append(el("div",{class:"prow"},el("div",{class:"nm"},el("b",{text:p.name}),el("div",{class:"cat",text:`${p.cat} · Lead: ${p.lead} · ${short(p.start)} → ${short(p.end)} · ${p.scope.length} scope lines`})),
+      el("span",{class:"pill "+c.status.c,text:`${Math.round(c.progress*100)}% · ${c.status.t}`}),el("div",{class:"chips"},...p.res.map(r=>el("span",{class:"chip2",text:`${r.eng} ${r.hpw}h/wk`}))),
+      canEditProject(p)?el("button",{class:"btn",text:"Edit",onclick:()=>{ const d=JSON.parse(JSON.stringify(p)); const have=new Set(d.scope.map(l=>l.act)); d.scope=d.scope.map(l=>({...l,on:true})).concat(defaultScope(d.cat).filter(l=>!have.has(l.act))); editing=d; renderProjects(); window.scrollTo(0,0); }})
+        :el("span",{class:"hint",text:"View only"}))); }
+  const slot=$("editor-slot"); slot.replaceChildren(); if (editing) slot.append(editor());
+}
+function editor(){
+  const d=editing,isNew=!d.id,err=el("div",{class:"errbox",role:"alert"});
+  const inp=(k,type="text",at={})=>{ const x=el("input",{type,id:"ed-"+k,value:d[k]??"",...at}); x.oninput=()=>{ d[k]=type==="number"?(x.value===""?"":+x.value):x.value; upd(); }; return x; };
+  const cat=el("select",{id:"ed-cat"},...CFG.cats.map(c=>el("option",{value:c,text:c}))); cat.value=d.cat; cat.onchange=()=>{ d.cat=cat.value; const keep=new Map(d.scope.filter(l=>l.on).map(l=>[l.act,l])); d.scope=defaultScope(d.cat).map(l=>keep.get(l.act)||l); rr(); };
+  const leadOpts=[...new Set([...eligibleLeads(),d.lead].filter(Boolean))];
+  const lead=el("select",{id:"ed-lead",disabled:!can("projects.editAll")},...leadOpts.map(e=>el("option",{value:e,text:e}))); lead.value=d.lead; lead.onchange=()=>d.lead=lead.value;
+  const info=el("div",{class:"hint"}), tot=el("b",{class:"num"});
+  function upd(){ const wd=d.start&&d.end&&d.end>=d.start?workdays(d.start,d.end):null; const f=k=>d[k]&&d.start?`${k[0].toUpperCase()+k.slice(1)} ${short(addWorkdays(d.start,+d[k]))}`:null;
+    info.textContent=[wd!=null?`${wd} working days between start and end`:null,f("best"),f("avg"),f("worst")].filter(Boolean).join(" · ");
+    const e=d.scope.filter(l=>l.on).reduce((a,l)=>a+(unitOf(l.act)?(+l.qty||0)*(+l.hpu||0):(+l.hrs||0)),0);
+    const cap=d.res.reduce((a,r)=>a+(+r.hpw||0),0); const weeks=cap?e/cap:null;
+    tot.textContent=`${fmt(e)} h estimated`+(weeks?` · about ${fmt(weeks,1)} weeks at ${fmt(cap)} h/week team capacity`:""); }
+  const T=el("table",{},el("thead",{},el("tr",{},...["","Activity","Target qty","Est. h / unit","Planned hours","Complete"].map((h,i)=>el("th",{class:[2,3,4].includes(i)?"n":"",text:h}))))); const tb=el("tbody"); T.append(tb);
+  for (const ph of PHASES){ const L=d.scope.filter(l=>ph.acts.includes(l.act)); if(!L.length) continue;
+    tb.append(el("tr",{class:"ph-h"},el("td",{colspan:"6",text:ph.name})));
+    for (const l of L){ const counted=!!unitOf(l.act); const i=d.scope.indexOf(l);
+      const on=el("input",{type:"checkbox",class:"inc",id:`sc-${i}-on`,"aria-label":"Include "+lab(l.act)}); on.checked=!!l.on; on.onchange=()=>{ l.on=on.checked; rr(); };
+      const num=(k,step,w)=>{ const x=el("input",{type:"number",min:"0",step,id:`sc-${i}-${k}`,value:l[k]??"",disabled:!l.on,style:`width:${w}`}); x.oninput=()=>{ l[k]=x.value===""?"":+x.value; upd(); }; return x; };
+      const comp=el("input",{type:"checkbox",class:"inc",id:`sc-${i}-done`,disabled:!l.on,title:"Mark complete"}); comp.checked=!!l.complete; comp.onchange=()=>{ l.complete=comp.checked; };
+      tb.append(el("tr",{class:l.on?"":"off"},el("td",{},on),el("td",{},lab(l.act),el("span",{class:"unitbadge",text:counted?unitOf(l.act):"hours"})),
+        el("td",{class:"n"},counted?num("qty","1","80px"):"–"),el("td",{class:"n"},counted?num("hpu","0.05","80px"):"–"),el("td",{class:"n"},counted?el("span",{class:"num",text:l.on?fmt((+l.qty||0)*(+l.hpu||0)):""}):num("hrs","1","80px")),el("td",{style:"text-align:center"},counted?"":comp))); } }
+  const RT=el("table",{},el("thead",{},el("tr",{},...["Engineer","Hours / week","From","To",""].map(h=>el("th",{text:h}))))); const rb=el("tbody"); RT.append(rb);
+  d.res.forEach((r,i)=>{ const e=el("select",{id:`rs-${i}-eng`},...CFG.eng.map(x=>el("option",{value:x,text:x}))); e.value=r.eng; e.onchange=()=>r.eng=e.value;
+    const h=el("input",{type:"number",min:"0",max:"60",id:`rs-${i}-hpw`,value:r.hpw??"",style:"width:90px"}); h.oninput=()=>{ r.hpw=h.value===""?"":+h.value; upd(); };
+    const f=el("input",{type:"date",id:`rs-${i}-from`,value:r.from||d.start}); f.oninput=()=>r.from=f.value; const t=el("input",{type:"date",id:`rs-${i}-to`,value:r.to||d.end}); t.oninput=()=>r.to=t.value;
+    rb.append(el("tr",{},el("td",{},e),el("td",{},h),el("td",{},f),el("td",{},t),el("td",{},el("button",{class:"x","aria-label":"Remove",text:"✕",onclick:()=>{ d.res.splice(i,1); rr(); }})))); });
+  function rr(){ $("editor-slot").replaceChildren(editor()); }
+  upd();
+  const save=()=>{ const S=d.scope.filter(l=>l.on); const pr=[];
+    if(!d.name.trim()) pr.push("Give the project a name."); if(DB.projects.some(p=>p.id!==d.id&&p.name.toLowerCase()===d.name.trim().toLowerCase())) pr.push("Another project already has that name.");
+    if(!d.start||!d.end||d.end<d.start) pr.push("Set a plan start and an end date after it.");
+    if(!(+d.best>0&&+d.avg>=+d.best&&+d.worst>=+d.avg)) pr.push("Best, average and worst are working days, with best ≤ average ≤ worst.");
+    if(!S.length) pr.push("Tick at least one scope line.");
+    const bad=S.find(l=>unitOf(l.act)?!(+l.qty>0&&+l.hpu>0):!(+l.hrs>0)); if(bad) pr.push(`Fill in ${lab(bad.act)}: ${unitOf(bad.act)?"target quantity and hours per unit":"planned hours"}.`);
+    if(!d.res.length||d.res.some(r=>!(+r.hpw>0))) pr.push("Add the team, with hours per week for each engineer."); if(new Set(d.res.map(r=>r.eng)).size!==d.res.length) pr.push("List each engineer only once.");
+    if(pr.length){ err.textContent=pr[0]; return; }
+    const clean={...d,name:d.name.trim(),best:+d.best,avg:+d.avg,worst:+d.worst,scope:S.map(l=>unitOf(l.act)?{act:l.act,qty:+l.qty,hpu:+l.hpu}:{act:l.act,hrs:+l.hrs,complete:!!l.complete}),res:d.res.map(r=>({...r,hpw:+r.hpw}))};
+    if(isNew){ clean.id="p"+Date.now(); DB.projects.push(clean); } else { const old=DB.projects.find(p=>p.id===d.id); if(old.name!==clean.name) for (const x of Object.values(DB.days)) for (const r of x.rows) if(r.proj===old.name) r.proj=clean.name; DB.projects=DB.projects.map(p=>p.id===d.id?clean:p); }
+    persist(); editing=null; toast(isNew?`${clean.name} created – engineers can log against it now`:`${clean.name} saved`); renderProjects(); };
+  return el("div",{class:"editor"},el("h3",{text:isNew?"New project":`Edit ${d.name}`}),
+    el("div",{class:"fgrid"},el("label",{class:"field"},"Project name",inp("name","text",{placeholder:"e.g. Router (TSTL)"})),el("label",{class:"field"},"Category",cat),
+      el("label",{class:"field"},"Project Lead",lead,!can("projects.editAll")?el("span",{class:"hint",text:"Changing the lead needs the 'Edit any project' permission."}):el("span",{class:"hint",text:"Only people with a role that can edit projects are listed."})),el("label",{class:"field"},"Plan start",inp("start","date")),el("label",{class:"field"},"Plan end",inp("end","date"))),
+    el("div",{class:"fgrid"},el("label",{class:"field"},"Best case (working days)",inp("best","number",{min:"1"})),el("label",{class:"field"},"Average (working days)",inp("avg","number",{min:"1"})),el("label",{class:"field"},"Worst case (working days)",inp("worst","number",{min:"1"}))),
+    info,
+    el("div",{},el("div",{class:"sec-h"},el("h3",{style:"font-size:15px",text:"Scope – full project lifecycle"}),el("p",{text:"Tick what this project needs. Counted work gets a target and hours per unit – execution and documentation are separate lines so each gets its own estimate. Effort work (vendor/client calls, KT, test bed setup, debugging, audit…) gets planned hours; mark it complete when it's finished."})),
+      el("div",{class:"tbl"},T),el("div",{class:"hint",style:"margin-top:6px"},"Total: ",tot)),
+    el("div",{},el("div",{class:"sec-h"},el("h3",{style:"font-size:15px",text:"Team (resource allocation)"}),el("p",{text:"Engineers on this project and their hours per week. They see it first in their check-in, and it drives the forecast finish."})),
+      el("div",{class:"tbl"},RT),el("button",{class:"btn",style:"margin-top:6px",text:"+ Add engineer",onclick:()=>{ const used=new Set(d.res.map(r=>r.eng)); const e=CFG.eng.find(x=>!used.has(x)); if(!e){toast("Everyone is already on the team");return;} d.res.push({eng:e,hpw:"",from:d.start,to:d.end}); rr(); }})),
+    el("label",{class:"field"},"Dependency / remarks",(()=>{ const t=el("textarea",{id:"ed-dep",rows:"2"}); t.value=d.dep||""; t.oninput=()=>d.dep=t.value; return t; })()),
+    err,el("div",{class:"idrow"},el("button",{class:"btn primary",text:isNew?"Create project":"Save project",onclick:save}),el("button",{class:"btn",text:"Cancel",onclick:()=>{ editing=null; renderProjects(); }})));
+}
+
+/* ---------- TEAM STATUS ---------- */
+let tmProj="", tmWeek=monday(TODAY), tmDay=TODAY;
+$("tm-proj").onchange=e=>{tmProj=e.target.value;renderTeam();}; $("tm-week").onchange=e=>{tmWeek=e.target.value;tmDay=add(tmWeek,Math.min(dow(TODAY),4));if(tmDay>TODAY)tmDay=TODAY;renderTeam();}; $("tm-day").onchange=e=>{tmDay=e.target.value;renderTeam();};
+function renderTeam(){
+  const all=can("team.all"); const projs=DB.projects.filter(p=>all||p.lead===ME.eng); if(!projs.some(p=>p.name===tmProj)) tmProj=projs[0]?projs[0].name:"";
+  $("team-title").textContent=all?"Team status":"My team"; $("tm-proj").replaceChildren(...projs.map(p=>el("option",{value:p.name,text:p.name}))); $("tm-proj").value=tmProj;
+  $("tm-week").replaceChildren(...weeksAll().map(w=>el("option",{value:w,text:`${weekLabel(w)} (${short(w)})`}))); $("tm-week").value=tmWeek;
+  const p=DB.projects.find(x=>x.name===tmProj); const team=p?p.res.map(r=>r.eng):[]; const R=records();
+  const t=$("t-team"); t.replaceChildren(); const f=$("tm-dayfeed"); f.replaceChildren();
+  if (!p){ t.append(el("tbody",{},el("tr",{},el("td",{text:"You don't lead any project yet."})))); return; }
+  const days=Array.from({length:5},(_,i)=>add(tmWeek,i));
+  t.append(el("thead",{},el("tr",{},el("th",{text:"Engineer"}),...days.map(d=>el("th",{class:"n",text:longDay(d)})),el("th",{class:"n",text:"Week"}),el("th",{class:"n",text:`On ${tmProj}`}))));
+  const tb=el("tbody");
+  for (const e of team){ const tr=el("tr",{},el("td",{},el("b",{text:e}))); let P=0,A=0;
+    for (const d of days){ const X=R.filter(r=>r.eng===e&&r.date===d); const pp=X.reduce((a,r)=>a+r.ph,0),aa=X.reduce((a,r)=>a+r.ah,0); P+=pp; A+=aa;
+      const low=pp>0&&aa<.9*pp&&d<TODAY; tr.append(el("td",{class:"c"+(low?" lowc":pp>0&&aa>=.9*pp?" okc":"")},(pp||aa)?el("div",{class:"cell-pa"},el("span",{class:"a",text:aa||d<TODAY?fmt(aa):"–"}),el("span",{class:"p",text:"/ "+fmt(pp)})):d<=TODAY?el("span",{class:"miss",text:"none"}):"")); }
+    const onP=R.filter(r=>r.eng===e&&r.wk===tmWeek&&r.proj===tmProj).reduce((a,r)=>a+r.ah,0);
+    tr.append(el("td",{class:"c"},el("div",{class:"cell-pa"},el("b",{class:"a",text:fmt(A)}),el("span",{class:"p",text:"/ "+fmt(P)}))),el("td",{class:"c",text:fmt(onP)})); tb.append(tr); }
+  t.append(tb);
+  $("tm-day").replaceChildren(...days.filter(d=>d<=TODAY).map(d=>el("option",{value:d,text:longDay(d)}))); if(!days.includes(tmDay)||tmDay>TODAY) tmDay=days.filter(d=>d<=TODAY).pop(); $("tm-day").value=tmDay;
+  $("tm-day-h").textContent=tmDay===TODAY?"Today":longDay(tmDay);
+  for (const e of team){ const X=R.filter(r=>r.eng===e&&r.date===tmDay&&r.proj===tmProj);
+    f.append(el("div",{class:"tdrow"},el("div",{class:"who2"},el("b",{text:e}),X.length?el("span",{class:"hint",text:`${fmt(X.reduce((a,r)=>a+r.ah,0))} h done of ${fmt(X.reduce((a,r)=>a+r.ph,0))} h planned on ${tmProj}`}):el("span",{class:"miss",text:"Nothing logged on this project"})),
+      X.length?el("ul",{},...X.map(r=>el("li",{},`${lab(r.act)}: ${r.filled?fmt(r.ah)+" h":"not filled yet"}${r.unit?` · ${r.aq?fmt(r.aq,0):"–"} of ${fmt(r.pq,0)} ${r.unit} planned`:""}`,r.rem?el("div",{class:"hint",text:`Remark: ${r.rem}`}):null))):null)); }
+}
+
+/* ---------- ACCESS (RBAC) ---------- */
+function tabsOfUser(u){ const s=permsOf(u); const t=[]; if((s.has("checkin.own")&&u.eng)||s.has("checkin.others")) t.push("Check-in"); t.push("Dashboard");
+  if(["projects.view","projects.create","projects.editOwn","projects.editAll"].some(p=>s.has(p))) t.push("Projects"); if(s.has("team.own")||s.has("team.all")) t.push("Team status"); if(s.has("access.manage")) t.push("Access"); return t; }
+function renderAccess(){
+  const t=$("t-users"); t.replaceChildren(el("thead",{},el("tr",{},...["Name","Username","Roles (click to toggle)","Sees these tabs","Status",""].map(h=>el("th",{text:h})))));
+  const tb=el("tbody");
+  for (const u of DB.users){ const me=u===ME;
+    const chips=el("div",{class:"rolechips"},...DB.roles.map(r=>{ const on=(u.roles||[]).includes(r.id); const lockSelf=me&&r.locked;
+      return el("button",{class:"chipbtn","aria-pressed":String(on),disabled:lockSelf||(!u.eng&&r.id!=="admin"&&!on&&false),title:lockSelf?"You can't remove your own admin role":"",onclick:()=>{ u.roles=on?u.roles.filter(x=>x!==r.id):[...(u.roles||[]),r.id]; persist(); toast(`${u.name}: ${on?"removed":"added"} ${r.name}`); renderAccess(); }},r.name); }));
+    tb.append(el("tr",{},el("td",{},el("b",{text:u.name}),me?" (you)":""),el("td",{class:"num",text:u.u}),el("td",{},chips),el("td",{class:"cat",text:tabsOfUser(u).join(" · ")}),
+      el("td",{},u.disabled?el("span",{class:"badge wait",text:"Disabled"}):el("span",{class:"badge ok",text:"Active"})),
+      el("td",{},el("div",{class:"idrow"},el("button",{class:"btn",text:"Reset password",onclick:()=>{ $("secret-slot").replaceChildren(el("div",{class:"secret"},`Temporary password for ${u.u}: `,el("code",{text:"Tmp"+Math.random().toString(36).slice(2,8)}),el("span",{class:"cat",text:"(Demo: the password stays 'demo'.)"}))); }}),
+        me?null:el("button",{class:"btn",text:u.disabled?"Enable":"Disable",onclick:()=>{ u.disabled=!u.disabled; persist(); renderAccess(); }}))))); }
+  t.append(tb);
+  const M=$("t-matrix"); M.replaceChildren();
+  M.append(el("thead",{},el("tr",{},el("th",{text:"Permission"}),...DB.roles.map(r=>{ const n=DB.users.filter(u=>(u.roles||[]).includes(r.id)).length;
+    return el("th",{class:"rc"},el("div",{},r.name),el("div",{class:"hint",text:`${n} ${n===1?"person":"people"}`}),
+      r.locked||["engineer","lead"].includes(r.id)?null:el("button",{class:"linkbtn",text:"Delete",onclick:()=>{ DB.roles=DB.roles.filter(x=>x!==r); for(const u of DB.users) u.roles=(u.roles||[]).filter(x=>x!==r.id); persist(); toast(`Role ${r.name} deleted`); renderAccess(); }})); }))));
+  const mb=el("tbody");
+  mb.append(el("tr",{},el("td",{},el("b",{text:"Dashboard"}),el("div",{class:"hint",text:"Everyone"})),...DB.roles.map(()=>el("td",{class:"cb",text:"✓"}))));
+  for (const g of PERMS){ mb.append(el("tr",{class:"grp-h"},el("td",{colspan:String(DB.roles.length+1),text:g.g})));
+    for (const [id,name] of g.items) mb.append(el("tr",{},el("td",{text:name}),...DB.roles.map(r=>{ const cb=el("input",{type:"checkbox","aria-label":`${r.name}: ${name}`,disabled:!!r.locked}); cb.checked=r.locked||r.perms.includes(id);
+      cb.onchange=()=>{ r.perms=cb.checked?[...r.perms,id]:r.perms.filter(x=>x!==id); persist(); toast(`${r.name}: ${cb.checked?"can now":"can no longer"} ${name.toLowerCase()}`); renderAccess(); };
+      return el("td",{class:"cb"},cb); }))); }
+  M.append(mb);
+}
+$("nr-add").onclick=()=>{ const n=$("nr-name").value.trim(); if(!n){toast("Type a name for the role");return;} if(DB.roles.some(r=>r.name.toLowerCase()===n.toLowerCase())){toast("That role already exists");return;}
+  DB.roles.splice(DB.roles.length-1,0,{id:"r"+Date.now(),name:n,perms:[]}); $("nr-name").value=""; persist(); toast(`Role ${n} added – tick its permissions`); renderAccess(); };
+
+render();
+})();
+</script>
+<script src="glass-fx.js"></script>
+
+</body></html>

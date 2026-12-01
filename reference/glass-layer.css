@@ -1,0 +1,222 @@
+/* =====================================================================
+   Lab Tracker – "glass" look (preview, 1 Dec 2026)
+   One layer on top of the approved demo's styles. It only changes looks
+   and motion, never behaviour. Load it AFTER the page's own <style>.
+   No fonts or images from the internet: works offline on the VM.
+   ===================================================================== */
+
+:root{
+  --r:18px; --r-sm:12px;
+  --glass:rgba(255,255,255,.58);
+  --glass-2:rgba(255,255,255,.38);
+  --glass-strong:rgba(255,255,255,.78);
+  --glass-edge:rgba(255,255,255,.75);
+  --glass-line:rgba(19,34,45,.10);
+  --glass-shadow:0 10px 30px -8px rgba(31,60,110,.18),0 2px 6px rgba(31,60,110,.06);
+  --glass-shadow-hi:0 18px 40px -10px rgba(31,60,110,.28),0 4px 10px rgba(31,60,110,.08);
+  --glass-blur:blur(20px) saturate(170%);
+  --line:rgba(19,34,45,.11);
+  --surface-2:rgba(255,255,255,.45);
+  --bg-a:#c9dcff; --bg-b:#ffe3b8; --bg-c:#c6f0e0; --bg-base:#eef2f8;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --glass:rgba(30,42,58,.52); --glass-2:rgba(30,42,58,.34); --glass-strong:rgba(26,36,50,.82);
+  --glass-edge:rgba(255,255,255,.13); --glass-line:rgba(255,255,255,.08);
+  --glass-shadow:0 12px 34px -10px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);
+  --glass-shadow-hi:0 20px 44px -10px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.3);
+  --line:rgba(255,255,255,.09); --surface-2:rgba(255,255,255,.05);
+  --bg-a:#1b2f63; --bg-b:#3a2350; --bg-c:#0f3b3a; --bg-base:#0b1118;
+}}
+:root[data-theme="dark"]{
+  --glass:rgba(30,42,58,.52); --glass-2:rgba(30,42,58,.34); --glass-strong:rgba(26,36,50,.82);
+  --glass-edge:rgba(255,255,255,.13); --glass-line:rgba(255,255,255,.08);
+  --glass-shadow:0 12px 34px -10px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);
+  --glass-shadow-hi:0 20px 44px -10px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.3);
+  --line:rgba(255,255,255,.09); --surface-2:rgba(255,255,255,.05);
+  --bg-a:#1b2f63; --bg-b:#3a2350; --bg-c:#0f3b3a; --bg-base:#0b1118;
+}
+
+/* ---------- background: soft colour glow behind the glass ---------- */
+html{background:var(--bg-base)}
+body{background:transparent;-webkit-font-smoothing:antialiased}
+body::before{background:transparent}
+html::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 8%,var(--bg-a),transparent 70%),
+    radial-gradient(34vmax 34vmax at 92% 18%,var(--bg-b),transparent 70%),
+    radial-gradient(42vmax 42vmax at 70% 95%,var(--bg-c),transparent 70%),
+    radial-gradient(30vmax 30vmax at 5% 85%,var(--bg-a),transparent 70%);
+  animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3vmax,2vmax,0) scale(1.06)}}
+
+/* ---------- the glass recipe ---------- */
+.login,.daycard,.entry,.add,.kpi,.sec,.pcard,.prow,.editor,.idcard,.savebar,.tdrow,.panel,.day,.notice,.sample-banner,.feed-item{
+  background:var(--glass);
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--glass-shadow);
+  border-radius:var(--r);
+}
+/* only the outer cards blur what is behind them (keeps older PCs smooth) */
+.login,.daycard,.entry,.add,.kpi,.sec,.pcard,.prow,.editor,.idcard,.savebar{
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.sec .panel,.sec .tdrow,.sec .feed-item{background:var(--glass-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.pcard{border-radius:22px}
+.add{border:1.5px dashed var(--glass-edge)}
+.add.open{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--glass-shadow)}
+.editor{border:1.5px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--glass-shadow-hi)}
+
+/* ---------- top bar: frosted, floating ---------- */
+.bar{background:transparent;border-bottom:0;padding-top:10px}
+.bar-in{position:relative;max-width:1260px;padding-block:8px;padding-inline:14px;border-radius:24px;margin-inline:auto;width:calc(100% - 24px)}
+/* the blur sits on a pseudo-layer so the phone tab bar (position:fixed) still docks to the screen */
+.bar-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:var(--glass);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#24384a,#0f1b25);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(15,27,37,.3)}
+.brand h1{letter-spacing:-.02em}
+.demo-bar{background:transparent;border:0}
+.demo-in{margin-top:10px;width:calc(100% - 24px);padding:8px 14px;border-radius:16px;background:color-mix(in srgb,var(--hi-soft) 70%,transparent);border:1px solid color-mix(in srgb,var(--hi) 45%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+
+/* ---------- tabs: glass pill with a sliding highlight ---------- */
+.tabs{position:relative;background:var(--glass-2);border:1px solid var(--glass-edge);padding:4px;gap:2px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.tab{position:relative;z-index:1;padding:9px 16px;transition:color .25s var(--ease)}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:transparent;color:var(--ink)}
+.tabs.no-glider .tab[aria-current="page"]{background:var(--glass-strong);box-shadow:var(--glass-shadow)}
+.tab-glider{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;pointer-events:none;
+  background:var(--glass-strong);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px -4px rgba(31,60,110,.35);
+  transition:transform .5s var(--spring),width .5s var(--spring)}
+
+/* ---------- buttons: pills that lift and press ---------- */
+.btn,.iconbtn,.chip,.chipbtn,.tile,.acc,.day,.cmprow,.x,.stepper button{
+  transition:transform .25s var(--spring),box-shadow .25s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn{min-height:38px;padding:8px 16px;background:var(--glass-strong);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px -2px rgba(31,60,110,.18)}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -6px rgba(31,60,110,.32)}
+.btn:active:not(:disabled),.iconbtn:active,.tile:active,.chip:active,.chipbtn:active,.acc:active,.day:active,.stepper button:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));border-color:color-mix(in srgb,var(--accent) 70%,#000);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn.hi{background:linear-gradient(180deg,#ffd27a,var(--hi));border-color:#d99a22;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -6px rgba(240,174,51,.7)}
+.iconbtn{width:40px;height:40px;background:var(--glass-strong);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
+.iconbtn:hover{transform:translateY(-1px)}
+.linkbtn{text-decoration:none;border-radius:999px;padding:6px 10px;background:var(--glass-2)}
+.linkbtn:hover{background:var(--accent-soft)}
+
+/* chips, tiles, segmented controls */
+.chip,.chip2,.chipbtn{background:var(--glass-2);border-color:var(--glass-edge)}
+.chip:hover,.chipbtn:hover:not(:disabled){transform:translateY(-1px)}
+.tile{background:var(--glass-strong);border:1px solid var(--glass-edge);border-radius:14px;padding:10px 14px;box-shadow:0 2px 6px -2px rgba(31,60,110,.15)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(31,60,110,.3)}
+.tile[aria-pressed="true"]{background:linear-gradient(180deg,#2a3d4e,#13222d);border-color:#13222d;color:#fff}
+.seg,.roleseg{background:var(--glass-2);border:1px solid var(--glass-edge)}
+.seg button,.roleseg button{transition:background-color .25s var(--ease),color .2s,box-shadow .25s}
+.seg button[aria-pressed="true"]{background:var(--glass-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px -3px rgba(31,60,110,.35)}
+
+/* check-in day strip */
+.day{border-radius:16px;padding:9px 2px 10px}
+.day:hover{transform:translateY(-2px)}
+.day[aria-pressed="true"]{background:var(--glass-strong);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--glass-shadow)}
+.day .fill{height:5px;border-radius:3px}
+.stepper .ctl{background:var(--glass-2);border-color:var(--glass-edge)}
+.stepper button{width:40px;height:40px}
+.streak{background:linear-gradient(90deg,var(--hi-soft),transparent 140%);border:1px solid color-mix(in srgb,var(--hi) 40%,transparent)}
+
+/* hover lift on cards you can act on */
+.pcard,.kpi,.prow,.entry{transition:transform .35s var(--spring),box-shadow .35s var(--ease)}
+.pcard:hover,.kpi:hover,.prow:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--glass-shadow-hi)}
+.bigp .pct{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 65%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* inputs */
+.login input,.field select,.field input,.setup textarea,.setup input[type=text],.setup input[type=number],.setup input[type=date],.setup select,
+.editor .field input,.editor .field select,.editor td input,.editor td select,.editor textarea,.note,.who select,.idrow select,.ctrls select,.people select{
+  background:var(--glass-strong);border:1px solid var(--glass-edge);border-radius:12px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05);transition:box-shadow .2s,border-color .2s}
+.login input{padding:12px 14px;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* meters and bars: rounded, a little sheen */
+.kpi .meter,.mini .track,.bar2 .tr,.line .lb,.phase .lb,.day .fill{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.kpi .meter i,.line .lb i,.phase .lb i,.bar2 .tr i,.mini .track i{border-radius:inherit;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+
+/* tables */
+th{background:transparent}
+.prodtbl tr.eng:hover td,.cmprow:hover{background:var(--accent-soft)}
+tr.sub td,.ph-h td,.matrix .grp-h td{background:var(--glass-2)}
+.ctip{background:var(--glass-strong);color:var(--ink);border:1px solid var(--glass-edge);border-radius:12px;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow-hi)}
+
+/* sign-in */
+.login{border-radius:28px;padding:32px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--glass-shadow-hi)}
+.login h2{font-size:26px;letter-spacing:-.02em}
+.acc{background:var(--glass-2);border:1px solid var(--glass-edge);border-radius:14px}
+.acc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 18px -8px rgba(31,60,110,.35)}
+
+/* toast: glass pill that springs up */
+.toast{background:var(--glass-strong);color:var(--ink);border:1px solid var(--glass-edge);padding:12px 20px;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow-hi);
+  transition:opacity .25s var(--ease),transform .45s var(--spring)}
+
+/* empty states: friendlier */
+.empty{border:1.5px dashed var(--glass-edge);border-radius:var(--r);background:var(--glass-2)}
+.empty::before{content:"✨";display:block;font-size:22px;margin-bottom:6px}
+
+/* theme switch (added by glass-fx.js) */
+.theme-btn{border:1px solid var(--glass-edge);background:var(--glass-strong);width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-size:17px;box-shadow:var(--glass-shadow);transition:transform .35s var(--spring)}
+.theme-btn:hover{transform:rotate(-20deg) scale(1.06)}
+.theme-float{position:fixed;bottom:18px;right:18px;z-index:30}
+
+/* ---------- motion: screens and new content ---------- */
+.view:not([hidden]){animation:viewIn .45s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.login{animation:popIn .6s var(--spring) both}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* bars grow in, cards rise in – only right after you open a screen (fx-intro), not on every click */
+.fx-intro .kpi .meter i,.fx-intro .line .lb i,.fx-intro .phase .lb i,.fx-intro .bar2 .tr i,.fx-intro .mini .track i,.fx-intro .day .fill i,.fx-intro .cmprow .tr3 i{
+  transform-origin:left center;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-intro .pcard,.fx-intro .kpi,.fx-intro .prow,.fx-intro .entry,.fx-intro .sec{animation:rise .55s var(--ease) both}
+.fx-intro .pcard:nth-child(2),.fx-intro .kpi:nth-child(2),.fx-intro .prow:nth-child(2),.fx-intro .entry:nth-child(2){animation-delay:.05s}
+.fx-intro .pcard:nth-child(3),.fx-intro .kpi:nth-child(3),.fx-intro .prow:nth-child(3),.fx-intro .entry:nth-child(3){animation-delay:.1s}
+.fx-intro .pcard:nth-child(4),.fx-intro .kpi:nth-child(4),.fx-intro .prow:nth-child(4),.fx-intro .entry:nth-child(4){animation-delay:.15s}
+.fx-intro .pcard:nth-child(n+5),.fx-intro .kpi:nth-child(n+5),.fx-intro .prow:nth-child(n+5),.fx-intro .entry:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fx-intro .ring{animation:popIn .7s var(--spring) both}
+
+/* ---------- phones: tabs become a floating bar at the bottom ---------- */
+@media (max-width:640px){
+  .bar-in{gap:8px}
+  .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;
+    max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none;
+    background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--glass-shadow-hi);padding:5px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:11px 10px;white-space:nowrap;font-size:13px}
+  .summary,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .v{font-size:22px}
+  main{padding-bottom:110px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .userchip{flex-wrap:wrap}
+  .pcard:hover,.kpi:hover,.prow:hover{transform:none}
+}
+
+/* ---------- comfort settings and fallbacks ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass:rgba(255,255,255,.92);--glass-2:rgba(255,255,255,.75);--glass-strong:#fff}
+  :root[data-theme="dark"]{--glass:rgba(24,34,46,.95);--glass-2:rgba(30,42,58,.9);--glass-strong:#1d2a38}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--surface);--glass-2:var(--surface);--glass-strong:var(--surface);--glass-blur:none}
+  html::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
