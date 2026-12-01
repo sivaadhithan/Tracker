@@ -1,0 +1,307 @@
+{
+ "activities": [
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Project Planning/Vendor communication",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "KT",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Setup Bringup",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Test Case Creation",
+   "unit": "TCs"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Test Case Review",
+   "unit": "Clauses"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Test Case Execution/Documentation",
+   "unit": "TCs"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Execution internal review",
+   "unit": "Clauses"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Addressing Internal Review Comments",
+   "unit": "Clauses"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer"
+   ],
+   "name": "External Review Presentation",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer"
+   ],
+   "name": "Addressing External Review Comments",
+   "unit": "Clauses"
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Backup configuration",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTL Certification",
+    "NABL/TEC Certification"
+   ],
+   "name": "Audit",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTL Certification",
+    "NABL/TEC Certification"
+   ],
+   "name": "Application process",
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Issue Debugging / Working with OEM for fix",
+   "unit": ""
+  },
+  {
+   "name": "PPA",
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "unit": ""
+  },
+  {
+   "cats": [
+    "TSTP",
+    "TSTL Certification",
+    "TSTL Customer",
+    "NABL/TEC Customer",
+    "NABL/TEC Certification"
+   ],
+   "name": "Learning/3GPP/RFC/OEM Documentation",
+   "unit": ""
+  }
+ ],
+ "categories": [
+  "TSTP",
+  "TSTL Certification",
+  "TSTL Customer",
+  "NABL/TEC Customer",
+  "NABL/TEC Certification"
+ ],
+ "engineers": [
+  "Priyanga",
+  "Dinesh",
+  "Raja",
+  "Hari",
+  "Siva",
+  "Raghul",
+  "Satheesh",
+  "Mithran"
+ ],
+ "hrsPerDay": 8,
+ "npGroups": [
+  {
+   "acts": [
+    "Tool Validation",
+    "Backup Activity",
+    "Documentation",
+    "Other Quality/Audit related activities",
+    "Mail"
+   ],
+   "name": "Quality"
+  },
+  {
+   "acts": [
+    "Daily Standup Meeting",
+    "Weekly Status Report Meeting",
+    "Review Meeting",
+    "Technical Meeting/Webinars",
+    "Other Meetings"
+   ],
+   "name": "Meetings"
+  },
+  {
+   "acts": [
+    "Lab explanation to external visitors",
+    "Office-related purchases from outside",
+    "Infra issues fix \u2013 AC, door locking, etc.",
+    "Timesheet / sheet filling"
+   ],
+   "name": "Admin / Support activities"
+  },
+  {
+   "acts": [
+    "Mentoring",
+    "Assisting other engineers",
+    "Tool Exploration",
+    "Non-Project related E-Mail Follow ups"
+   ],
+   "name": "Other Technical Activities"
+  },
+  {
+   "name": "Absence",
+   "acts": [
+    "Sick Leave",
+    "Casual Leave",
+    "Earned Leave",
+    "Optional Leave",
+    "Company holiday",
+    "LOP Leave"
+   ]
+  }
+ ],
+ "planStart": "2026-10-26",
+ "projects": [
+  {
+   "active": true,
+   "cat": "TSTP",
+   "name": "VTD"
+  },
+  {
+   "active": true,
+   "cat": "TSTL Certification",
+   "name": "WiFi v1"
+  },
+  {
+   "active": true,
+   "cat": "TSTL Certification",
+   "name": "WiFi v2"
+  },
+  {
+   "active": true,
+   "cat": "TSTL Certification",
+   "name": "Router (TSTL)"
+  },
+  {
+   "active": true,
+   "cat": "TSTL Certification",
+   "name": "LAN Switch"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Customer",
+   "name": "NetAR"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Certification",
+   "name": "Router (NABL/TEC)"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Certification",
+   "name": "L3 Switch"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Certification",
+   "name": "UDM"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Certification",
+   "name": "UDR"
+  },
+  {
+   "active": true,
+   "cat": "NABL/TEC Certification",
+   "name": "CHF"
+  },
+  {
+   "name": "SEM",
+   "cat": "TSTP",
+   "active": true
+  },
+  {
+   "name": "SA",
+   "cat": "TSTP",
+   "active": true
+  }
+ ]
+}

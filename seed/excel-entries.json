@@ -1,0 +1,2994 @@
+[
+{
+"eng": "Hari",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 1.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Brought up agent and made available in the middleware"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 3.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "CHF",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 3.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Test Case Creation",
+"ph": 2.0,
+"ah": 2.0,
+"pq": 10.0,
+"aq": 15.0,
+"rem": "Test case creation on OSPF"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Timesheet / sheet filling",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Getting input from team and implementing in tracking sheet"
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Tool Exploration",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "Exploring Veryx RSTP and LACP tool"
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 4.5,
+"ah": 5.0,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Slide Preparation"
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": 2.5,
+"pq": 4.0,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 5.0,
+"aq": 12.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Mail",
+"ph": 0.5,
+"ah": 0.8,
+"pq": null,
+"aq": null,
+"rem": "collecting issue details from team and sent mail to quality head "
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Mithran",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 4.0,
+"pq": 10.0,
+"aq": 10.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Tool Exploration",
+"ph": 2.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 1.0,
+"ah": 1.5,
+"pq": null,
+"aq": null,
+"rem": "keysight ueran and netar "
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 10.0,
+"aq": 10.0,
+"rem": "TEC SMF test case execution"
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Non-Project related E-Mail Follow ups",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Team MOM meeting current status mail and mail checking"
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-10-29",
+"rows": [
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Issue Debugging / Working with OEM for fix",
+"ph": 3.0,
+"ah": 3.5,
+"pq": null,
+"aq": null,
+"rem": "OWA WP3. Security rules created at Openstack and ACL config done but facing "
+},
+{
+"type": "P",
+"proj": "WiFi v1",
+"act": "Addressing External Review Comments",
+"ph": 0.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Uploaded 1.4.3 document at NCCS Portal and also shared in mail. Discussed with Deerajs, Thirumala, Mayur, Srinivas for Pending check list for WiFi CPE 1.0.1 Designation"
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 4.0,
+"pq": 4.0,
+"aq": 3.0,
+"rem": "Executed 4 TCs for 3.1.6 Test case. Self review is pending"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.2,
+"pq": null,
+"aq": null,
+"rem": "Weekly Managers Meeting"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 0.5,
+"ah": 0.3,
+"pq": null,
+"aq": null,
+"rem": "Had discussion with Rituraj, Vikram, Vishnu regarding the Keysight perpetual license code activation."
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.4,
+"pq": null,
+"aq": null,
+"rem": "Dail Standup meeting"
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "CHF",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 7.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": "Trying Negative Scenarios based on 3GPP Spec"
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Office-related purchases from outside",
+"ph": 0.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Monthly Pass Collection"
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Infra issues fix \u2013 AC, door locking, etc.",
+"ph": 0.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "Collected Data regarding existing infra and provide comparison with requirements. "
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "WiFi v1",
+"act": "Addressing External Review Comments",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Undertaking for Fuzzing tool, CEH Certificate Provide, "
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Issue Debugging / Working with OEM for fix",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "WPA3 issue debuging. DUT not allow to enable WPA for Open Authentication."
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Test Case Execution for 3.1.7"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weely Leads Meeting"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 3.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Doumentation and Records Creation for NeTAR"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 4.0,
+"ah": 5.0,
+"pq": null,
+"aq": null,
+"rem": "OSPF RFC 2328"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "Weely Leads Meeting"
+},
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Test Case Creation",
+"ph": 2.0,
+"ah": 2.0,
+"pq": 10.0,
+"aq": 13.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Timesheet / sheet filling",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 6.5,
+"pq": 16.0,
+"aq": 11.0,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 4.0,
+"aq": 3.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.5,
+"ah": 0.6,
+"pq": null,
+"aq": null,
+"rem": "preparation 30 minutes and meeting 1 hour"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 8.0,
+"ah": 7.5,
+"pq": 10.0,
+"aq": 17.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.3,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 8.0,
+"ah": 8.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 8.0,
+"ah": 7.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-02",
+"rows": [
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 2.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": 3.5,
+"pq": null,
+"aq": null,
+"rem": "Along with test bed diagram fixing and executing one testcase"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Updating VTD Slides Preparation(Fixing previous leads meeting comments)"
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 2.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 2.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 3.5,
+"ah": 7.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 7.5,
+"pq": 3.0,
+"aq": 3.0,
+"rem": "   1.5hrs  executed 2 clauses and 3.5 explore Bluetooth security and 2.5hrs configure TLS on VTD and could not complete TLS configureatuion "
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.7,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 2.5,
+"ah": 1.0,
+"pq": 5.0,
+"aq": 5.0,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "CHF",
+"act": "Test Case Execution/Documentation",
+"ph": 2.5,
+"ah": 3.0,
+"pq": 11.0,
+"aq": 9.0,
+"rem": "2 TCs removed and 9 done"
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Infra issues fix \u2013 AC, door locking, etc.",
+"ph": 2.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": "Worked in Exploring power value, rating, SSD and Server rack options"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 0.0,
+"ah": 1.5,
+"pq": null,
+"aq": null,
+"rem": "Setup bringup trial for PCF AM Policy Modification"
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": 4.0,
+"pq": 15.0,
+"aq": 12.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Timesheet / sheet filling",
+"ph": 1.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": "WSR Filling for NETAR"
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Non-Project related E-Mail Follow ups",
+"ph": 0.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 0.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Setup bringup trial for PCF AM Policy Modification"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 7.5,
+"ah": 8.5,
+"pq": 10.0,
+"aq": 8.0,
+"rem": "Had trouble with vulnerability scanning because of different platform, have to create test cases specific for this platform. Setup hands on took time as well."
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-03",
+"rows": [
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Issue Debugging / Working with OEM for fix",
+"ph": 1.0,
+"ah": 6.0,
+"pq": null,
+"aq": null,
+"rem": "Issue 1: Initial Central Switching Blackhole, \nIssue 2: Association & Switching Flags Conflict (no central association)\nIssue 3: Policy VLAN Mapping in AP Hardware Tables\nIssue 4: Layer 2 Bridging, Trunking, and ARP Validation\nIssue 5: AP Pre-Auth Hardware Filter Discarding Direct Port 8443 Probes (Active). Yet to fix"
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Application process",
+"ph": 2.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "WiFi v1",
+"act": "Application process",
+"ph": 0.5,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "No followup for undertaking"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Other Quality/Audit related activities",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Coordinate with Delta team for inbuild A/C issue."
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.8,
+"pq": null,
+"aq": null,
+"rem": "Daily standup meeting"
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Test Case Execution/Documentation",
+"ph": 2.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "Time Spent for debugging the issue for 3.1.7"
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Project Planning/Vendor communication",
+"ph": 2.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "Time Spent for debugging the issue for 3.1.7"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 1.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "Time Spent for debugging the issue for 3.1.7"
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Issue Debugging / Working with OEM for fix",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "Identified the issue at Access Point. Fix is available at 17.08 but facing pre-auth layer4 redirection issue at AP"
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Test Case Execution/Documentation",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "Executed 2 Testcases and self review 5 Test case for 3.1.7"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Project Planning/Vendor communication",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Identified 11 Test parameters and gone thrught each to map with setup"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "NetAR Documentation Work.  DUT tracebility, ULR numbering for Test Report"
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": null,
+"pq": 1.0,
+"aq": null,
+"rem": "Need to configure TLS in VTD and study Bluetooth "
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Setup Bringup",
+"ph": 3.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "need to configure Keysight UE SIM to IITM RRH through wireless "
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Infra issues fix \u2013 AC, door locking, etc.",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Followup and data collection for server rack and SSD."
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 5.0,
+"pq": 17.0,
+"aq": 17.0,
+"rem": "Documented PCF and UPF TCs. Explored config options for AM policy modification TC execution."
+},
+{
+"type": "P",
+"proj": "CHF",
+"act": "Test Case Execution/Documentation",
+"ph": 2.0,
+"ah": 1.0,
+"pq": 1.0,
+"aq": 0.0,
+"rem": "Explored options for executing CHF initiated termination procedure"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 8.25,
+"pq": 10.0,
+"aq": 9.0,
+"rem": ""
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Managers Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Prepare data for Weekly Managers Meeting"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 2.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": "Documentation update for NeTAR"
+},
+{
+"type": "P",
+"proj": "WiFi v1",
+"act": "Application process",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Followup with Meera for Undertaking Approvals, Srinivas for Designation"
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Project Planning/Vendor communication",
+"ph": 2.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "UDM Test Case Creation"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Technical Meeting/Webinars",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "LTE TOI"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.25,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": 5.0,
+"pq": 6.0,
+"aq": 3.0,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "KT",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "SEM KT by Hariharan"
+},
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Project Planning/Vendor communication",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Need to draft the document for Test log Test Result report and Test Plan"
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Discussion with Raghul on TEC procedure and Format"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "KT",
+"ph": 2.5,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": 3.5,
+"pq": 3.0,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Admin / Support activities",
+"act": "Infra issues fix \u2013 AC, door locking, etc.",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Consolidated data for Naga"
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Discussion with Hari on TEC procedure and Format"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "KT",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "SEM KT by Hari"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Test Case Creation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 0.0,
+"aq": 4.0,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "",
+"act": "",
+"ph": null,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Absence",
+"act": "Sick Leave",
+"ph": 0.0,
+"ah": 8.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-04",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Setup Bringup",
+"ph": 6.0,
+"ah": 7.5,
+"pq": 2.0,
+"aq": 0.0,
+"rem": "Call with niraltek team to debug the iss(3 hrs)"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 2.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Slides update"
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-06",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 2.0,
+"aq": 0.0,
+"rem": "Studied about Bluetooth protocol architecture and I enabled ETW in Wireshark on Windows OS for capture Bluetooth messages but \nthe laptop was capturing only the host's Bluetooth HCI traffic, and the required Bluetooth packet-capture interface or monitoring capability for over-the-air communication was not available/configured."
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-06",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 7.0,
+"pq": 3.0,
+"aq": 0.0,
+"rem": "Tried to execute Bluetooth Vulnerability scanning using btscanner and bettercap need to explore tools in windows to conclude it. Initially the bluetooth on the DUT was not functioning properly and was not paring to the device as well so it took some time and powercylce to get it to work."
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-05",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "KT",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "LTE TOI"
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Setup Bringup",
+"ph": 1.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "",
+"ph": null,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-06",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.5,
+"ah": 7.0,
+"pq": 17.0,
+"aq": 17.0,
+"rem": "Documented docs for PCF, UPF and addressed internal suggestions"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 7.25,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "N",
+"proj": "Absence",
+"act": "Sick Leave",
+"ph": 0.0,
+"ah": 8.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-09",
+"rows": [
+{
+"type": "N",
+"proj": "Absence",
+"act": "Company holiday",
+"ph": 8.0,
+"ah": 8.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "P",
+"proj": "SA",
+"act": "Setup Bringup",
+"ph": 2.5,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "Went to IITM 5G LAB and discussed about our Keysight UE sim with IITM RRH connection in their LAB environment "
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": 6.0,
+"pq": 4.0,
+"aq": 0.0,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 7.0,
+"pq": 3.0,
+"aq": 0.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 7.0,
+"ah": 7.0,
+"pq": 3.0,
+"aq": 0.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Other Meetings",
+"ph": 2.5,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-13",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 5.0,
+"pq": 3.0,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Test Case Execution/Documentation",
+"ph": 0.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 8.0,
+"ah": 8.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Other Meetings",
+"ph": 0.0,
+"ah": 1.25,
+"pq": null,
+"aq": null,
+"rem": "Mithran KT on Switches and FHRP Protocol."
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.5,
+"pq": null,
+"aq": null,
+"rem": "Sent Parameter 1 test cases to Satheesh for internal review."
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.75,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.0,
+"pq": 5.0,
+"aq": 5.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Backup Activity",
+"ph": 2.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": "Initially planned deployment of the MANO VM to 10.20 server was stopped as the version of the esxi in 10.20 is not compatable with the OVF file that was found in the MANO backup files. so to deploy it in the 10.40 server Needed to take Backup of AF_SSR_Kube machine and delete the mentioned VM and deply the MANO VM. I Faced difficulty downloading the large data of the VMDK files coz a little disrupancy in the network caused failure but i was able to take a backup of the AF_SSR_Kube VM but was not able to test it and deploy MANO_VM. so I will resume finish the activity within the first half of tomorrow."
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 0.0,
+"pq": 6.0,
+"aq": 0.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Backup Activity",
+"ph": 2.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Assisting other engineers",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "ISMS Security Certificate testing."
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Other Meetings",
+"ph": 0.0,
+"ah": 1.25,
+"pq": null,
+"aq": null,
+"rem": "Mithran KT on Switches and FHRP Protocol."
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Assisting other engineers",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "ISMS Security Certificate testing. Worked with Anvan and "
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "P",
+"proj": "UDM",
+"act": "Project Planning/Vendor communication",
+"ph": 4.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.8,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 4.0,
+"ah": 6.0,
+"pq": null,
+"aq": null,
+"rem": "NETAR Documentation Update - Service Request, Qutation, Customer Feedback form, Customer Compliant Register. Ensure DUT Unique Number, Followup with Tapas, Saravana Kumar to confirm the Doucmentation flow for Clients. "
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.6,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Test Case Creation",
+"ph": 6.0,
+"ah": 7.0,
+"pq": 8.0,
+"aq": 10.0,
+"rem": "Test Cases Created for UDM Test Parameter 1.10.1 , Reviewed DUR 10 Test Cases"
+},
+{
+"type": "P",
+"proj": "WiFi v2",
+"act": "Application process",
+"ph": 1.0,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Followup with Srinivas for WiFi CPE 1.0.1 Certification, Data Collected for WiFi CPE 2.0.0 Application Process."
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Mentoring",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Mithran KT on Switches and FHRP Protocol."
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Backup Activity",
+"ph": 1.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 1.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-10",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.8,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Setup Bringup",
+"ph": 2.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": "Cewit - netar pdu session establishment setup"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.5,
+"ah": 4.0,
+"pq": 8.0,
+"aq": 8.0,
+"rem": "Executed Amf TCs"
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-06",
+"rows": [
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.5,
+"ah": 7.0,
+"pq": 10.0,
+"aq": 8.0,
+"rem": "Documented docs for Amf, smf"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-11",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Other Meetings",
+"ph": 0.0,
+"ah": 1.25,
+"pq": null,
+"aq": null,
+"rem": "Mithran KT on Switches and FHRP Protocol."
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.5,
+"pq": null,
+"aq": null,
+"rem": "Managers Meeting"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 1.0,
+"ah": 1.8,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Test Case Creation",
+"ph": 6.0,
+"ah": 4.0,
+"pq": 7.0,
+"aq": 6.0,
+"rem": "Created Test Cases For 10.1.3 N13 Interface from AuSF"
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.6,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 1.0,
+"ah": 1.8,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 6.0,
+"ah": 7.5,
+"pq": 5.0,
+"aq": null,
+"rem": "Created Test Cases For 11.1.2"
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 1.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-12",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "SEM",
+"act": "PPA",
+"ph": 1.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "SEM PPA Discussion"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 4.0,
+"pq": 10.0,
+"aq": 8.0,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Project Planning/Vendor communication",
+"ph": 1.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": "status mail to customer and team"
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-13",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 2.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Managers Meeting Action ITEM Activity Mapping, Documentation Work for QSP-02, Followup with NCCS, TEC"
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Test Case Creation",
+"ph": 5.0,
+"ah": 6.0,
+"pq": 5.0,
+"aq": 7.0,
+"rem": "Test Cases Created for 10.1.6 NRF Communication - UDM"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Test Case Review",
+"ph": 1.0,
+"ah": 0.0,
+"pq": 1.0,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-13",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 7.0,
+"ah": 7.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-13",
+"rows": [
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": 6.0,
+"pq": 5.0,
+"aq": 2.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Backup Activity",
+"ph": 2.0,
+"ah": 2.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 3.0,
+"ah": 0.0,
+"pq": 3.0,
+"aq": 0.0,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 5.5,
+"pq": 5.0,
+"aq": 3.0,
+"rem": "Took time to consolidate every missing evidence across 10 clauses."
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Test Case Execution/Documentation",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Took time to consolidate every missing evidence across 10 clauses."
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-13",
+"rows": [
+{
+"type": "P",
+"proj": "CHF",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": 7.0,
+"pq": 15.0,
+"aq": 11.0,
+"rem": "Execution and documentation done for 11 Tcs-3 TCs removed-1 Blocked"
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+},
+{
+"type": "N",
+"proj": "Quality",
+"act": "Documentation",
+"ph": 0.5,
+"ah": 4.0,
+"pq": null,
+"aq": null,
+"rem": "Lead Meeting PPT Update and Review it before Meeting"
+},
+{
+"type": "P",
+"proj": "WiFi v1",
+"act": "Application process",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "WiFiv1 Designation Followup, Wifiv2, Router and Switch Review Followup"
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Test Case Creation",
+"ph": 6.0,
+"ah": 0.0,
+"pq": 6.0,
+"aq": 0.0,
+"rem": "Support for 5G AKA based Milenage TUAK and Test Algorithm-UDM"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Review Meeting",
+"ph": 0.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "TAAS Discussion for TEC Customers.NETAR, TEJAS"
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Test Case Creation",
+"ph": 3.0,
+"ah": 2.5,
+"pq": 5.0,
+"aq": 5.0,
+"rem": "Created Test Cases For 11.1.3"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 4.0,
+"ah": 4.5,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "WSR Sheet update"
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Setup Bringup",
+"ph": 2.0,
+"ah": 2.5,
+"pq": null,
+"aq": null,
+"rem": "TLS Connection issue debugging"
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 1.0,
+"ah": 2.5,
+"pq": 1.0,
+"aq": 1.0,
+"rem": "VTD test case execution and documentation"
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 6.5,
+"pq": 6.0,
+"aq": 1.0,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+}
+]
+},
+{
+"eng": "Mithran",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "L3 Switch",
+"act": "Test Case Creation",
+"ph": 2.0,
+"ah": 3.0,
+"pq": null,
+"aq": 7.0,
+"rem": "SNMP and IPv4"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 5.5,
+"pq": 4.0,
+"aq": 2.0,
+"rem": "Executed 2 TCs and documented 5 TCs in UPF"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 6.0,
+"ah": 4.0,
+"pq": 10.0,
+"aq": null,
+"rem": "10 tc documented and tried the setup for assoication release"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 3.0,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting and slide updates"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-16",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Hari",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Dinesh",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Test Case Execution/Documentation",
+"ph": 4.0,
+"ah": 0.0,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raja",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 4.5,
+"ah": null,
+"pq": 4.0,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "SA",
+"act": "Test Case Execution/Documentation",
+"ph": 2.0,
+"ah": null,
+"pq": 2.0,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weekly Team Meeting"
+}
+]
+},
+{
+"eng": "Siva",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Test Case Execution/Documentation",
+"ph": 5.0,
+"ah": null,
+"pq": 4.0,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Satheesh",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "VTD",
+"act": "Learning/3GPP/RFC/OEM Documentation",
+"ph": 1.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "P",
+"proj": "UDM",
+"act": "Test Case Creation",
+"ph": 5.0,
+"ah": null,
+"pq": 6.0,
+"aq": null,
+"rem": "Support for 5G AKA based Milenage TUAK and Test Algorithm-UDM"
+},
+{
+"type": "P",
+"proj": "CHF",
+"act": "Test Case Review",
+"ph": 1.0,
+"ah": null,
+"pq": 11.0,
+"aq": null,
+"rem": "CHF 11 Test case and Test Execution "
+},
+{
+"type": "P",
+"proj": "NetAR",
+"act": "Project Planning/Vendor communication",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Raghul",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Daily Standup Meeting"
+},
+{
+"type": "P",
+"proj": "UDR",
+"act": "Test Case Creation",
+"ph": 7.0,
+"ah": null,
+"pq": 10.0,
+"aq": null,
+"rem": ""
+}
+]
+},
+{
+"eng": "Mithran",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": ""
+},
+{
+"type": "N",
+"proj": "Other Technical Activities",
+"act": "Tool Exploration",
+"ph": 5.0,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Protocol Demo setup and running related work"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Other Meetings",
+"ph": 0.5,
+"ah": 0.5,
+"pq": null,
+"aq": null,
+"rem": "Follow up for review by Sateesh"
+}
+]
+},
+{
+"eng": "Priyanga",
+"date": "2026-11-17",
+"rows": [
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Daily Standup Meeting",
+"ph": 0.5,
+"ah": 1.0,
+"pq": null,
+"aq": null,
+"rem": "DSM"
+},
+{
+"type": "N",
+"proj": "Meetings",
+"act": "Weekly Status Report Meeting",
+"ph": 1.5,
+"ah": null,
+"pq": null,
+"aq": null,
+"rem": "Weekly Status PPT Update and Weekly status meeting"
+}
+]
+}
+]

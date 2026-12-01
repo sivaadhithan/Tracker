@@ -1,0 +1,21 @@
+[Unit]
+Description=Test Lab Tracker
+After=network.target
+
+[Service]
+Type=simple
+# Edit these two lines for your VM
+User=labtracker
+WorkingDirectory=/opt/lab-tracker
+ExecStart=/usr/bin/node /opt/lab-tracker/server.js
+Environment=PORT=8080
+# Environment=TLS_CERT=/opt/lab-tracker/certs/server.crt
+# Environment=TLS_KEY=/opt/lab-tracker/certs/server.key
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/lab-tracker/data
+
+[Install]
+WantedBy=multi-user.target

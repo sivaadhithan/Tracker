@@ -1,0 +1,10 @@
+{
+  "name": "test-lab-tracker",
+  "version": "1.0.0",
+  "description": "Self-hosted lab activity tracker with engineer and admin logins",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/api-test.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

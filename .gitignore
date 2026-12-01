@@ -1,0 +1,14 @@
+# Live data and passwords - never goes to Git (see CLAUDE.md)
+data/
+test-data/
+*.pid
+INITIAL_ADMIN_PASSWORD.txt
+initial-passwords.csv
+
+# Tools and editor clutter
+node_modules/
+*.log
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+~$*

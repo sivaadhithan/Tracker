@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test Lab Tracker</title>
+<style>
+:root{color-scheme:light}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: sticky app bar with three views (Check-in · Dashboard · Setup); check-in is a single phone-width column, dashboard a wide grid of sections. */
+:root{
+  --bg:#EDF1F4; --surface:#FFFFFF; --surface-2:#F5F8FA; --ink:#13222D; --muted:#5A6A75; --line:#D3DCE2;
+  --accent:#1F57D6; --accent-soft:#E3EBFD; --accent-ink:#FFFFFF; --hi:#F0AE33; --hi-soft:#FDF1D9;
+  --good:#1D8A57; --good-soft:#DDF3E8; --warn:#B9761A; --warn-soft:#FBEBD2; --bad:#C2413A; --bad-soft:#FBE1DF; --plan:#A9BBCA;
+  --f-display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:Consolas,ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px; --r-sm:7px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E161C; --surface:#152029; --surface-2:#1A2731; --ink:#E4ECF1; --muted:#93A4AF; --line:#283845;
+  --accent:#6F9BFF; --accent-soft:#1D2D4D; --accent-ink:#0E161C; --hi:#F4C057; --hi-soft:#3A2F17;
+  --good:#4CC28C; --good-soft:#163527; --warn:#E5A84B; --warn-soft:#3A2A13; --bad:#F07870; --bad-soft:#3D1F1D; --plan:#4A5E6E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161C; --surface:#152029; --surface-2:#1A2731; --ink:#E4ECF1; --muted:#93A4AF; --line:#283845;
+  --accent:#6F9BFF; --accent-soft:#1D2D4D; --accent-ink:#0E161C; --hi:#F4C057; --hi-soft:#3A2F17;
+  --good:#4CC28C; --good-soft:#163527; --warn:#E5A84B; --warn-soft:#3A2A13; --bad:#F07870; --bad-soft:#3D1F1D; --plan:#4A5E6E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* app bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:14px;padding-block:10px;max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.brand-mark svg{display:block}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;color:var(--muted)}
+.tab[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.conn{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--good)}.dot.off{background:var(--warn)}
+
+main{max-width:1280px;margin:0 auto;padding-block:18px 60px}
+.view[hidden]{display:none!important}
+.notice{background:var(--hi-soft);border:1px solid var(--hi);color:var(--ink);padding:10px 14px;border-radius:var(--r);margin-bottom:14px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:26px 12px;font-size:13px}
+
+/* ---------- CHECK-IN ---------- */
+.ci{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who label{font-weight:600}
+.who select{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.streak{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--hi-soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.streak svg{flex:none}
+.weeknav{display:flex;align-items:center;gap:8px}
+.weeknav h2{font-size:18px;flex:1;text-align:center}
+.iconbtn{border:1px solid var(--line);background:var(--surface);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.day .dn{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day .dd{font-family:var(--f-display);font-weight:700;font-size:17px}
+.day .fill{width:70%;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.day .fill i{display:block;height:100%;background:var(--good)}
+.day[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.day.today .dd{color:var(--accent)}
+.daycard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{flex:none}
+.daymeta{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.daymeta h3{font-size:20px}
+.daymeta .sub{color:var(--muted);font-size:13px}
+.dayactions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.hi{background:var(--hi);border-color:var(--hi);color:#1b1407}
+.btn:disabled{opacity:.5;cursor:default}
+.recents{display:flex;gap:6px;flex-wrap:wrap}
+.recents .lbl{font-size:12px;color:var(--muted);width:100%}
+.chip{border:1px dashed var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font-size:12.5px}
+.chip b{font-weight:600}
+.entries{display:flex;flex-direction:column;gap:10px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.entry-head{display:flex;gap:10px;align-items:flex-start}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.np{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.entry-title{flex:1;min-width:0}
+.entry-title b{display:block;font-size:15px}
+.entry-title span{color:var(--muted);font-size:12.5px}
+.x{border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:50%}
+.x:hover{background:var(--bad-soft);color:var(--bad)}
+.steppers{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.stepper{display:flex;flex-direction:column;gap:4px}
+.stepper .sl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stepper .ctl{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.stepper button{border:0;background:transparent;width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:600;color:var(--ink)}
+.stepper button:hover{background:var(--accent-soft)}
+.stepper input{width:100%;min-width:0;border:0;background:transparent;text-align:center;font-family:var(--f-mono);font-size:15px;padding:0}
+.stepper.actual .ctl{border-color:var(--good);background:var(--good-soft)}
+.note{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;background:var(--surface-2);font-size:13px;resize:vertical;min-height:36px}
+.add{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px}
+.add.open{border-style:solid;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface-2);align-self:flex-start}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.pick-h{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:8px 12px;font-weight:600;font-size:13px;text-align:left}
+.tile small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.tile[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tile[aria-pressed="true"] small{color:var(--surface);opacity:.75}
+.unitbadge{font-family:var(--f-mono);font-size:10.5px;background:var(--hi-soft);color:var(--ink);border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:500}
+.savestate{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
+
+/* ---------- DASHBOARD ---------- */
+.dash{display:flex;flex-direction:column;gap:18px}
+.dash-top{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.dash-top h2{font-size:26px;margin-right:auto}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.field select,.field input{padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.kpi .v{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.1}
+.kpi .v small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:500}
+.kpi .meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.kpi .meter i{display:block;height:100%;background:var(--accent)}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sec-h h3{font-size:17px}
+.sec-h p{margin:0;color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.idle{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.cat{font-size:11px;color:var(--muted)}
+.mini{display:flex;align-items:center;gap:6px}
+.mini .track{flex:1;min-width:60px;height:6px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.mini .track i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.mini .track i.over{background:var(--bad)}
+.heat td.c{text-align:center;font-family:var(--f-mono);font-size:12px;padding:6px 4px;border-left:1px solid var(--line)}
+.cell-pa{display:flex;flex-direction:column;line-height:1.2}
+.cell-pa .a{font-weight:500}
+.cell-pa .p{color:var(--muted);font-size:10.5px}
+.lowc{background:var(--bad-soft)}.okc{background:var(--good-soft)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.feed-item{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;background:var(--surface-2);font-size:13px}
+.feed-item .meta{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto}
+.sample-banner{background:var(--hi-soft);border:1px dashed var(--hi);border-radius:var(--r);padding:8px 12px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- SETUP ---------- */
+.setup{display:flex;flex-direction:column;gap:16px}
+.setup textarea,.setup input[type=text],.setup input[type=number],.setup input[type=date],.setup select{border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;background:var(--surface);color:var(--ink);font-size:13px;width:100%;min-width:0}
+.setup td{padding:4px}
+.setup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.setup .row .field{min-width:160px}
+.chk{width:18px;height:18px;accent-color:var(--accent)}
+.savebar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:19;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:520px){.brand h1{font-size:17px}.tab{padding:6px 10px}.day .dd{font-size:15px}}
+
+/* ---------- v2 additions: identity, people, productivity controls ---------- */
+.idcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.idcard h3{font-size:18px}
+.idcard p{margin:0;color:var(--muted);font-size:13px}
+.idrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.idrow select{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
+.badge.ok{background:var(--good-soft);color:var(--good)}
+.badge.wait{background:var(--warn-soft);color:var(--warn)}
+.badge.admin{background:var(--accent-soft);color:var(--accent)}
+.linkbtn{border:0;background:transparent;color:var(--accent);font-weight:600;padding:0;font-size:12.5px;text-decoration:underline}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctrls .seg{align-self:auto}
+.ctrls select{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+tr.sub td{background:var(--surface-2);font-weight:600}
+tr.det td:first-child{padding-left:22px}
+tr.det td{color:var(--ink)}
+td.wk{text-align:center;font-family:var(--f-mono);font-size:12px;border-left:1px solid var(--line);padding:6px 6px;white-space:nowrap}
+td.wk small{display:block;color:var(--muted);font-size:10px}
+.slow{background:var(--bad-soft)}.fast{background:var(--good-soft)}
+.people td{vertical-align:middle}
+.people select{padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
+.av{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:6px}
+
+/* ---------- standalone additions: login, user chip, accounts ---------- */
+.login-wrap{min-height:calc(100vh - 40px);display:grid;place-items:center;padding-block:40px}
+.login{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 26px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+.login .brand{margin:0 0 4px}
+.login h2{font-size:22px}
+.login p{margin:0;color:var(--muted);font-size:13px}
+.login label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.login input{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink);font-size:15px}
+.login .btn{padding:10px 14px;font-size:14px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.userchip{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.userchip b{color:var(--ink)}
+.userchip .linkbtn{font-size:12.5px}
+.secret{font-family:var(--f-mono);background:var(--hi-soft);border:1px dashed var(--hi);border-radius:var(--r-sm);padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.secret code{font-size:15px;font-weight:600;letter-spacing:.04em}
+.adduser{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.adduser .field input,.adduser .field select{min-width:150px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap wrap" id="view-login" hidden>
+  <form class="login" id="login-form" autocomplete="on">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 2h6M7 2v5L3 15h12L11 7V2" fill="none" stroke="#F0AE33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 12h8" stroke="#F0AE33" stroke-width="1.8" stroke-linecap="round"/></svg></div><h1>Test Lab Tracker</h1></div>
+    <h2>Sign in</h2>
+    <label>Username<input id="li-user" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+    <label>Password<input id="li-pass" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="li-err" role="alert"></div>
+    <button class="btn primary" type="submit" id="li-btn">Sign in</button>
+    <p>Forgot your password? Ask the admin to reset it.</p>
+  </form>
+</div>
+
+<!-- CHANGE PASSWORD -->
+<div class="login-wrap wrap" id="view-pw" hidden>
+  <form class="login" id="pw-form">
+    <h2 id="pw-title">Choose a new password</h2>
+    <p id="pw-sub">At least 8 characters, with letters and numbers.</p>
+    <label>Current password<input id="pw-cur" type="password" autocomplete="current-password" required></label>
+    <label>New password<input id="pw-new" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Repeat new password<input id="pw-rep" type="password" autocomplete="new-password" required minlength="8"></label>
+    <div class="err" id="pw-err" role="alert"></div>
+    <button class="btn primary" type="submit">Save password</button>
+    <button class="btn" type="button" id="pw-cancel" hidden>Cancel</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="bar"><div class="bar-in wrap">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 2h6M7 2v5L3 15h12L11 7V2" fill="none" stroke="#F0AE33" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 12h8" stroke="#F0AE33" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <h1>Test Lab Tracker</h1>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <button class="tab" data-view="checkin">Check-in</button>
+    <button class="tab" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="setup" id="tab-setup" hidden>Setup</button>
+  </nav>
+  <div class="userchip"><span class="dot ok" id="conn-dot"></span><b id="uc-name"></b><span id="uc-role" class="badge"></span><button class="linkbtn" id="uc-pw">Password</button><button class="linkbtn" id="uc-out">Sign out</button></div>
+</div></div>
+
+<main class="wrap">
+  <div id="global-notice"></div>
+
+  <!-- CHECK-IN -->
+  <section class="view ci" id="view-checkin" aria-label="Daily check-in">
+    <div id="who"></div>
+    <div id="ci-main">
+      <div class="weeknav">
+        <button class="iconbtn" id="wk-prev" aria-label="Previous week"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <h2 id="wk-label">—</h2>
+        <button class="iconbtn" id="wk-next" aria-label="Next week"><svg width="14" height="14" viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="days" id="days" style="margin-top:12px"></div>
+      <div class="daycard" style="margin-top:14px">
+        <svg class="ring" id="ring" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"></svg>
+        <div class="daymeta">
+          <h3 id="day-title">—</h3>
+          <div class="sub" id="day-sub"></div>
+          <div class="dayactions">
+            <button class="btn" id="copy-prev">Copy previous day's plan</button>
+            <button class="btn hi" id="done-day">Wrap up the day</button>
+          </div>
+        </div>
+      </div>
+      <div class="recents" id="recents" style="margin-top:14px"></div>
+      <div class="entries" id="entries" style="margin-top:14px"></div>
+      <div class="add" id="add" style="margin-top:14px">
+        <button class="btn primary" id="add-open" style="align-self:flex-start">+ Add activity</button>
+        <div id="add-body" hidden>
+          <div class="seg" role="group" aria-label="Activity type">
+            <button id="type-p" aria-pressed="true">Project</button>
+            <button id="type-n" aria-pressed="false">Non-project</button>
+          </div>
+          <div class="pick-h" id="pick1-h">Project</div>
+          <div class="tiles" id="pick1"></div>
+          <div class="pick-h" id="pick2-h" hidden>Activity</div>
+          <div class="tiles" id="pick2"></div>
+          <button class="btn" id="add-cancel" style="align-self:flex-start">Cancel</button>
+        </div>
+      </div>
+      <div class="savestate" id="savestate" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view dash" id="view-dashboard" aria-label="Dashboard" hidden>
+    <div class="dash-top">
+      <h2>Lab dashboard</h2>
+      <label class="field">Week<select id="d-week"></select></label>
+      <label class="field">Project<select id="d-proj"><option value="">All projects</option></select></label>
+      <button class="btn" id="d-csv">Download CSV</button>
+    </div>
+    <div id="sample-slot"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sec">
+      <div class="sec-h"><h3>Productivity</h3><p id="pv-cap"></p></div>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Group by"><button id="pv-eng" aria-pressed="true">By engineer</button><button id="pv-prj" aria-pressed="false">By project</button></div>
+        <div class="seg" role="group" aria-label="Period"><button id="pv-all" aria-pressed="true">Consolidated</button><button id="pv-wk" aria-pressed="false">Selected week</button><button id="pv-trend" aria-pressed="false">Week by week</button></div>
+        <select id="pv-act" aria-label="Activity"></select>
+        <select id="pv-metric" aria-label="Metric" hidden><option value="hpu">Hours per unit</option><option value="uph">Units per hour</option><option value="cnt">Actual count</option></select>
+      </div>
+      <div class="tbl"><table id="t-prod"></table></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Projects</h3><p>Hours due so far this week vs logged, effort used against the estimate, counts and blockers.</p></div>
+      <div class="tbl"><table id="t-proj"></table></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Team this week</h3><p>Actual hours over planned, per engineer per day. Red = below 90% of plan on a past day.</p></div>
+      <div class="tbl heat"><table id="t-team"></table></div>
+    </div>
+    <div class="grid2">
+      <div class="sec">
+        <div class="sec-h"><h3>Who's on what</h3><p>Planned hours per engineer per project (week).</p></div>
+        <div class="tbl heat"><table id="t-matrix"></table></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><h3>Weekly trend</h3><div class="legend"><span><i style="background:var(--plan)"></i>Planned</span><span><i style="background:var(--accent)"></i>Actual</span></div></div>
+        <div class="chart" id="trend"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="sec">
+        <div class="sec-h"><h3>Counts</h3><p>Planned vs actual TCs and clauses this week. Done compares actual with what was planned up to today.</p></div>
+        <div class="tbl"><table id="t-counts"></table></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><h3>Blockers &amp; remarks</h3><p>From engineers' check-ins this week.</p></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP (admin only) -->
+  <section class="view setup" id="view-setup" aria-label="Setup" hidden>
+    <div class="dash-top"><h2>Setup</h2></div>
+    <div class="sec" id="people-sec">
+      <div class="sec-h"><h3>User accounts</h3><p>Engineers can only change their own entries. Admins manage setup and accounts and can log for anyone.</p></div>
+      <div id="secret-slot"></div>
+      <div class="tbl people"><table id="s-users"></table></div>
+      <form class="adduser" id="add-user">
+        <label class="field">Username<input id="nu-user" placeholder="e.g. siva" autocapitalize="none" spellcheck="false" required></label>
+        <label class="field">Engineer<select id="nu-eng"></select></label>
+        <label class="field">Role<select id="nu-role"><option value="engineer">Engineer</option><option value="admin">Admin</option></select></label>
+        <label class="field">Display name<input id="nu-name" placeholder="optional"></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+      <div class="err" id="nu-err" role="alert"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>General</h3></div>
+      <div class="row">
+        <label class="field">Tracking starts (a Monday)<input type="date" id="s-start"></label>
+        <label class="field">Standard hours per day<input type="number" id="s-hrs" step="0.5" min="1" max="24"></label>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="sec">
+        <div class="sec-h"><h3>Engineers</h3><p>One name per line. Each engineer account is linked to one of these names.</p></div>
+        <textarea id="s-eng" rows="10"></textarea>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><h3>Project categories</h3><p>One per line. Columns in the activity grid below follow this list.</p></div>
+        <textarea id="s-cats" rows="10"></textarea>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Projects</h3><p>Each project sits under one category, which decides the activities engineers can pick. Untick Active to hide a finished project from check-in.</p></div>
+      <div class="tbl"><table id="s-proj"></table></div>
+      <button class="btn" id="s-proj-add" style="margin-top:8px">+ Add project</button>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Project activities</h3><p>Tick the categories each activity applies to. Count unit = what engineers count for it (TCs or Clauses).</p></div>
+      <div class="tbl"><table id="s-acts"></table></div>
+      <button class="btn" id="s-act-add" style="margin-top:8px">+ Add activity</button>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Non-project groups</h3><p>One group per line as <span class="num">Group: activity, activity, …</span></p></div>
+      <textarea id="s-np" rows="7"></textarea>
+    </div>
+    <div class="savebar"><span class="sub" id="s-msg" style="margin-right:auto;color:var(--muted);font-size:13px"></span><button class="btn" id="s-reset">Discard changes</button><button class="btn primary" id="s-save">Save setup</button></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" hidden></canvas>
+
+<script>
+(() => {
+"use strict";
+/* ================= state ================= */
+const S = {
+  me:null, config:null, days:new Map(), version:0, users:[],
+  view:"checkin", wkMon:null, day:null, target:null, addType:"P", addPick:null,
+  pending:new Map(), writing:new Set(), sample:false, sampleDays:null,
+  pv:{by:"eng",period:"all",act:"",metric:"hpu"}
+};
+const $ = id => document.getElementById(id);
+const LS = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+const isAdmin = () => S.me?.role==="admin";
+
+/* ================= api ================= */
+async function api(path,{method="GET",body}={}){
+  const r = await fetch(path,{method,credentials:"same-origin",headers:{"Content-Type":"application/json","X-Lab-Tracker":"1"},body:body?JSON.stringify(body):undefined});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if (!r.ok){ const e=new Error(j.error||`Request failed (${r.status})`); e.status=r.status; throw e; }
+  return j;
+}
+
+/* ================= dates ================= */
+const DAY = 864e5;
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const ds = d => d.toISOString().slice(0,10);
+const add = (s,n) => ds(new Date(pd(s).getTime()+n*DAY));
+const dow = s => (pd(s).getUTCDay()+6)%7;
+const monday = s => add(s,-dow(s));
+const todayStr = () => { const t=new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`; };
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ORD = ["1st","2nd","3rd","4th","5th"];
+const DN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const weekLabel = mon => { const d=pd(mon); return `${MON[d.getUTCMonth()]} ${ORD[Math.floor((d.getUTCDate()-1)/7)]} week`; };
+const short = s => { const d=pd(s); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+const longDay = s => { const d=pd(s); return `${DN[dow(s)]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+
+/* ================= helpers ================= */
+const fmt = (n,dp=1) => (n==null||isNaN(n)||!isFinite(n)) ? "–" : (Math.round(n*10**dp)/10**dp).toLocaleString(undefined,{maximumFractionDigits:dp});
+const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (v==null||v===false) continue; if (k==="class") e.className=v; else if (k==="text") e.textContent=v; else if (k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?"":v); } for (const k of kids.flat()) if (k!=null) e.append(k.nodeType?k:document.createTextNode(String(k))); return e; };
+const rid = () => Math.random().toString(36).slice(2,10);
+let toastT; const toast = msg => { const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); };
+const unitOf = act => (S.config?.activities||[]).find(a=>a.name===act)?.unit || "";
+const catOf = proj => (S.config?.projects||[]).find(p=>p.name===proj)?.cat || "";
+const hrsDay = () => Number(S.config?.hrsPerDay)||8;
+const engineers = () => S.config?.engineers || [];
+const key = (eng,date) => `${eng}|${date}`;
+function notice(msg){ $("global-notice").replaceChildren(msg?el("div",{class:"notice",text:msg}):""); }
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=$("confetti"); c.hidden=false; const x=c.getContext("2d"); const W=c.width=innerWidth, H=c.height=innerHeight;
+  const cs=getComputedStyle(document.documentElement); const cols=["--hi","--accent","--good","--bad"].map(v=>cs.getPropertyValue(v).trim());
+  const P=Array.from({length:90},()=>({x:W/2,y:H*0.45,vx:(Math.random()-.5)*12,vy:-Math.random()*11-4,s:4+Math.random()*5,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0; (function tick(){ x.clearRect(0,0,W,H); for(const p of P){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();} if(++f<90) requestAnimationFrame(tick); else {x.clearRect(0,0,W,H); c.hidden=true;} })();
+}
+
+/* ================= auth screens ================= */
+function showScreen(which){ $("view-login").hidden = which!=="login"; $("view-pw").hidden = which!=="pw"; $("app").hidden = which!=="app"; }
+$("login-form").addEventListener("submit", async e=>{
+  e.preventDefault(); $("li-err").textContent=""; $("li-btn").disabled=true;
+  try { const r=await api("/api/login",{method:"POST",body:{username:$("li-user").value.trim(),password:$("li-pass").value}}); $("li-pass").value=""; await afterLogin(r.user); }
+  catch(x){ $("li-err").textContent=x.message; }
+  finally { $("li-btn").disabled=false; }
+});
+function openPw(forced){
+  $("pw-title").textContent = forced ? "Choose your own password" : "Change password";
+  $("pw-sub").textContent = forced ? "You signed in with a temporary password. Pick a new one to continue – at least 8 characters, with letters and numbers." : "At least 8 characters, with letters and numbers.";
+  $("pw-cancel").hidden = forced; $("pw-err").textContent=""; for (const id of ["pw-cur","pw-new","pw-rep"]) $(id).value="";
+  showScreen("pw"); $("pw-cur").focus();
+}
+$("pw-cancel").addEventListener("click",()=>showScreen("app"));
+$("pw-form").addEventListener("submit", async e=>{
+  e.preventDefault(); $("pw-err").textContent="";
+  if ($("pw-new").value!==$("pw-rep").value){ $("pw-err").textContent="The two new passwords don't match."; return; }
+  try { const r=await api("/api/password",{method:"POST",body:{current:$("pw-cur").value,next:$("pw-new").value}}); S.me=r.user; toast("Password changed"); await afterLogin(r.user); }
+  catch(x){ $("pw-err").textContent=x.message; }
+});
+$("uc-pw").addEventListener("click",()=>openPw(false));
+$("uc-out").addEventListener("click", async()=>{ try{ await api("/api/logout",{method:"POST"}); }catch(e){} location.reload(); });
+async function afterLogin(user){
+  S.me=user;
+  if (user.mustChange){ openPw(true); return; }
+  $("uc-name").textContent=user.name; $("uc-role").textContent=user.role==="admin"?"Admin":"Engineer"; $("uc-role").className="badge "+(user.role==="admin"?"admin":"ok");
+  $("tab-setup").hidden=!isAdmin();
+  showScreen("app"); S.version=0; S.target=null; await sync(); if (isAdmin()) loadUsers();
+  go(location.hash.slice(1)||"checkin");
+}
+
+/* ================= sync ================= */
+let syncing=false;
+async function sync(){
+  if (syncing || !S.me || S.me.mustChange) return; syncing=true;
+  try {
+    const from = S.config?.planStart ? add(S.config.planStart,-7) : "";
+    const r = await api(`/api/sync?v=${S.version}${from?`&from=${from}`:""}`);
+    $("conn-dot").className="dot ok";
+    if (!r.same){
+      S.version=r.version; S.config=r.config; if (r.me) S.me=r.me;
+      const m=new Map(); for (const d of r.days) m.set(key(d.eng,d.date),d);
+      for (const [k,p] of S.pending) m.set(k,p.data);
+      S.days=m; render(true);
+    }
+  } catch(e){
+    if (e.status===401){ S.me=null; showScreen("login"); }
+    else $("conn-dot").className="dot off";
+  } finally { syncing=false; }
+}
+setInterval(sync,15000);
+addEventListener("focus",sync);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) sync(); });
+
+/* ================= routing ================= */
+function go(v){
+  if (!["checkin","dashboard","setup"].includes(v) || (v==="setup"&&!isAdmin())) v="checkin";
+  S.view=v;
+  for (const t of document.querySelectorAll(".tab")) { if (t.dataset.view===v) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }
+  $("view-checkin").hidden = v!=="checkin"; $("view-dashboard").hidden = v!=="dashboard"; $("view-setup").hidden = v!=="setup";
+  if (location.hash!=="#"+v) history.replaceState(null,"","#"+v);
+  render();
+}
+for (const t of document.querySelectorAll(".tab")) t.addEventListener("click",()=>go(t.dataset.view));
+addEventListener("hashchange",()=>{ if (S.me) go(location.hash.slice(1)); });
+
+/* ================= saving ================= */
+function dayDoc(date){ const t=S.target; if(!t) return {date,rows:[]}; const k=key(t.eng,date); return S.pending.get(k)?.data || S.days.get(k) || {date,eng:t.eng,rows:[]}; }
+function setDay(date,rows){
+  const t=S.target; if(!t) return; const k=key(t.eng,date);
+  const data={date,eng:t.eng,rows,by:S.me.username,at:new Date().toISOString()};
+  S.days.set(k,data);
+  const p=S.pending.get(k)||{}; clearTimeout(p.t); p.data=data; p.t=setTimeout(()=>flush(k),600); S.pending.set(k,p);
+  $("savestate").textContent="Saving…"; renderCheckin();
+}
+async function flush(k){
+  if (S.writing.has(k)) return; const p=S.pending.get(k); if(!p) return;
+  S.pending.delete(k); S.writing.add(k);
+  try { const r=await api(`/api/days/${encodeURIComponent(p.data.eng)}/${p.data.date}`,{method:"PUT",body:{rows:p.data.rows}}); $("savestate").textContent="Saved"; S.version=Math.max(S.version,0); }
+  catch(e){
+    if (e.status===401){ showScreen("login"); }
+    else if (e.status===403||e.status===400){ $("savestate").textContent=`Not saved – ${e.message}`; }
+    else { $("savestate").textContent="Couldn't reach the server – retrying"; if(!S.pending.has(k)) S.pending.set(k,{data:p.data}); setTimeout(()=>{S.writing.delete(k); flush(k);},3000); return; }
+  }
+  S.writing.delete(k);
+  if (S.pending.has(k)) { const q=S.pending.get(k); clearTimeout(q.t); q.t=setTimeout(()=>flush(k),300); }
+}
+
+/* ================= records ================= */
+function allRecords(){
+  const out=[]; const src=S.sample?S.sampleDays:S.days;
+  for (const d of src.values()) for (const r of (d.rows||[])) out.push({date:d.date, eng:d.eng, wk:monday(d.date), type:r.type, proj:r.proj||"", act:r.act||"", unit:r.type==="P"?unitOf(r.act):"",
+    ph:+r.ph||0, ah:+r.ah||0, pq:+r.pq||0, aq:+r.aq||0, rem:r.rem||"", cat:r.type==="P"?catOf(r.proj):(r.proj||""), by:d.by||""});
+  return out;
+}
+
+/* ================= CHECK-IN ================= */
+function defaultTarget(){
+  if (isAdmin()){
+    const saved=LS.get("tlt.target");
+    if (saved && engineers().includes(saved)) return {eng:saved};
+    if (S.me.engineer && engineers().includes(S.me.engineer)) return {eng:S.me.engineer};
+    return engineers()[0]?{eng:engineers()[0]}:null;
+  }
+  return S.me.engineer && engineers().includes(S.me.engineer) ? {eng:S.me.engineer} : null;
+}
+function renderWho(){
+  const box=$("who"); box.replaceChildren();
+  if (isAdmin()){
+    const sel=el("select",{id:"target-select","aria-label":"Logging for"},...engineers().map(n=>el("option",{value:n,text:n===S.me.engineer?`${n} (you)`:n})));
+    sel.value=S.target?.eng||"";
+    sel.addEventListener("change",()=>{ LS.set("tlt.target",sel.value); S.target={eng:sel.value}; renderCheckin(); });
+    box.append(el("div",{class:"idcard"},el("div",{class:"idrow"},el("b",{text:"Logging for"}),sel,el("span",{class:"badge admin",text:"Admin"}),el("div",{class:"streak",id:"streak",style:"margin-left:auto"},el("span",{id:"streak-text"}))),
+      S.target && S.target.eng!==S.me.engineer ? el("p",{text:`You're editing ${S.target.eng}'s entries as admin.`}) : null));
+    $("ci-main").hidden=!S.target; return;
+  }
+  if (!S.target){ box.append(el("div",{class:"idcard"},el("h3",{text:"Your account isn't linked to an engineer"}),el("p",{text:"Ask the admin to link your account to your name under Setup → User accounts."}))); $("ci-main").hidden=true; return; }
+  box.append(el("div",{class:"idcard"},el("div",{class:"idrow"},el("b",{text:`Hi ${S.me.name}`}),el("span",{class:"badge ok",text:"Your day"}),el("div",{class:"streak",id:"streak",style:"margin-left:auto"},el("span",{id:"streak-text"})))));
+  $("ci-main").hidden=false;
+}
+$("wk-prev").addEventListener("click",()=>{ S.wkMon=add(S.wkMon,-7); S.day=S.wkMon; renderCheckin(); });
+$("wk-next").addEventListener("click",()=>{ S.wkMon=add(S.wkMon,7); S.day=S.wkMon; renderCheckin(); });
+function ringSVG(plan,actual){
+  const r=38,c=2*Math.PI*r; const goal=Math.max(plan,hrsDay()); const pa=Math.min(1,plan/goal), aa=Math.min(1,actual/goal);
+  return `<circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--line)" stroke-width="9"/>
+  <circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--plan)" stroke-width="9" stroke-dasharray="${c*pa} ${c}" transform="rotate(-90 46 46)" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="${r}" style="fill:none;stroke:var(--good)" stroke-width="5" stroke-dasharray="${c*aa} ${c}" transform="rotate(-90 46 46)" stroke-linecap="round"/>
+  <text x="46" y="45" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--ink);font-family:var(--f-mono)">${fmt(actual)}</text>
+  <text x="46" y="61" text-anchor="middle" font-size="10" style="fill:var(--muted);font-family:var(--f-body)">of ${fmt(plan)} h</text>`;
+}
+function streak(){ let n=0, d=todayStr(); const has=s=>(dayDoc(s).rows||[]).some(r=>+r.ah>0); if(!has(d)) d=add(d,-1);
+  for (let i=0;i<120;i++){ if (dow(d)>4 && !has(d)) { d=add(d,-1); continue; } if (has(d)) { n++; d=add(d,-1); } else break; } return n; }
+function recents(){
+  const t=S.target; if(!t) return [];
+  const docs=[...S.days.values()].filter(d=>d.eng===t.eng).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  const seen=new Map(); for (const d of docs) for (const r of d.rows||[]) { const k=r.type+"|"+r.proj+"|"+r.act; if(!seen.has(k)) seen.set(k,r); }
+  return [...seen.values()].slice(0,6);
+}
+function renderCheckin(){
+  if (S.view!=="checkin" || !S.config) return;
+  if (!S.target || !engineers().includes(S.target.eng)) S.target=defaultTarget();
+  renderWho(); if ($("ci-main").hidden) return;
+  $("wk-label").textContent=weekLabel(S.wkMon);
+  const td=todayStr(); const days=$("days"); days.replaceChildren();
+  for (let i=0;i<7;i++){
+    const s=add(S.wkMon,i); const rows=dayDoc(s).rows||[]; const p=rows.reduce((a,r)=>a+(+r.ph||0),0), a=rows.reduce((x,r)=>x+(+r.ah||0),0);
+    const pct=p>0?Math.min(100,a/p*100):(a>0?100:0);
+    days.append(el("button",{class:"day"+(s===td?" today":""),"aria-pressed":String(s===S.day),"aria-label":longDay(s),onclick:()=>{S.day=s;renderCheckin();}},
+      el("span",{class:"dn",text:DN[i]}),el("span",{class:"dd",text:pd(s).getUTCDate()}),el("span",{class:"fill"},el("i",{style:`width:${pct}%`}))));
+  }
+  const rows=dayDoc(S.day).rows||[]; const plan=rows.reduce((a,r)=>a+(+r.ph||0),0), act=rows.reduce((a,r)=>a+(+r.ah||0),0);
+  $("ring").innerHTML=ringSVG(plan,act);
+  $("day-title").textContent=(S.day===td?"Today · ":"")+longDay(S.day);
+  $("day-sub").textContent = rows.length===0?"Nothing logged yet. Add what you plan to work on.":
+    act===0?`${fmt(plan)} h planned across ${rows.length} ${rows.length===1?"activity":"activities"}. Fill actual hours as you go.`:
+    act>=plan?`${fmt(act)} h done of ${fmt(plan)} h planned. Day on track.`:`${fmt(act)} h done of ${fmt(plan)} h planned · ${fmt(plan-act)} h to go.`;
+  $("done-day").disabled=rows.length===0;
+  const st=streak(), sk=$("streak"); if (sk){ sk.hidden=st<2; $("streak-text").textContent=`${st}-day streak`; }
+  const rc=$("recents"); rc.replaceChildren();
+  const rec=recents().filter(r=>!rows.some(x=>x.type===r.type&&x.proj===r.proj&&x.act===r.act));
+  if (rec.length){ rc.append(el("div",{class:"lbl",text:"Quick add – recent activities"})); for (const r of rec) rc.append(el("button",{class:"chip",onclick:()=>addRow(r.type,r.proj,r.act)},el("b",{text:r.proj})," · "+r.act)); }
+  const box=$("entries"); box.replaceChildren(); rows.forEach((r,i)=>box.append(entryCard(r,i)));
+  renderAdd();
+}
+function entryCard(r,i){
+  const unit=r.type==="P"?unitOf(r.act):"";
+  const upd=(k,v)=>{ const rows=(dayDoc(S.day).rows||[]).map(x=>({...x})); rows[i][k]=v; setDay(S.day,rows); };
+  const stepper=(label,k,step,cls)=>{
+    const inp=el("input",{type:"number",inputmode:"decimal",step:String(step),min:"0",value:(r[k]==null||r[k]==="")?"":Math.round(+r[k]*100)/100,"aria-label":label,id:`e-${i}-${k}`});
+    inp.addEventListener("change",()=>upd(k,inp.value===""?null:Math.max(0,+inp.value)));
+    const bump=d=>upd(k,Math.max(0,Math.round(((+r[k]||0)+d)*100)/100));
+    return el("div",{class:"stepper "+(cls||"")},el("span",{class:"sl",text:label}),el("div",{class:"ctl"},el("button",{"aria-label":`Less ${label}`,onclick:()=>bump(-step),text:"−"}),inp,el("button",{"aria-label":`More ${label}`,onclick:()=>bump(step),text:"+"})));
+  };
+  const note=el("textarea",{class:"note",rows:"1",placeholder:"Remark or blocker (optional)",id:`e-${i}-rem`}); note.value=r.rem||"";
+  note.addEventListener("change",()=>upd("rem",note.value.trim()));
+  const steppers=el("div",{class:"steppers"},stepper("Plan h","ph",0.5),stepper("Actual h","ah",0.5,"actual"));
+  if (unit) steppers.append(stepper(`Plan ${unit}`,"pq",1),stepper(`Actual ${unit}`,"aq",1,"actual"));
+  return el("div",{class:"entry"},
+    el("div",{class:"entry-head"},el("span",{class:"tag"+(r.type==="N"?" np":""),text:r.type==="P"?(catOf(r.proj)||"Project"):"Non-project"}),
+      el("div",{class:"entry-title"},el("b",{text:r.proj}),el("span",{text:r.act},unit?el("span",{class:"unitbadge",text:unit}):null)),
+      el("button",{class:"x","aria-label":"Remove activity",onclick:()=>setDay(S.day,(dayDoc(S.day).rows||[]).filter((_,j)=>j!==i)),text:"✕"})),
+    steppers,note);
+}
+function addRow(type,proj,act){
+  const rows=[...(dayDoc(S.day).rows||[])];
+  if (rows.some(x=>x.type===type&&x.proj===proj&&x.act===act)){ toast("Already on this day"); return; }
+  rows.push({id:rid(),type,proj,act,ph:1,ah:null,pq:null,aq:null,rem:""}); setDay(S.day,rows); closeAdd(); toast(`Added ${act}`);
+}
+function closeAdd(){ S.addPick=null; $("add-body").hidden=true; $("add-open").hidden=false; $("add").classList.remove("open"); }
+$("add-open").addEventListener("click",()=>{ $("add-body").hidden=false; $("add-open").hidden=true; $("add").classList.add("open"); renderAdd(); });
+$("add-cancel").addEventListener("click",closeAdd);
+$("type-p").addEventListener("click",()=>{ S.addType="P"; S.addPick=null; renderAdd(); });
+$("type-n").addEventListener("click",()=>{ S.addType="N"; S.addPick=null; renderAdd(); });
+function renderAdd(){
+  if ($("add-body").hidden) return;
+  const P=S.addType==="P"; $("type-p").setAttribute("aria-pressed",String(P)); $("type-n").setAttribute("aria-pressed",String(!P));
+  $("pick1-h").textContent=P?"Project":"Group";
+  const p1=$("pick1"); p1.replaceChildren();
+  if (P) for (const pr of (S.config?.projects||[]).filter(p=>p.active!==false&&p.name)) p1.append(el("button",{class:"tile","aria-pressed":String(S.addPick===pr.name),onclick:()=>{S.addPick=pr.name;renderAdd();}},pr.name,el("small",{text:pr.cat||""})));
+  else for (const g of (S.config?.npGroups||[])) p1.append(el("button",{class:"tile","aria-pressed":String(S.addPick===g.name),onclick:()=>{S.addPick=g.name;renderAdd();}},g.name));
+  if (!p1.children.length) p1.append(el("span",{class:"empty",text:P?"No active projects yet – the admin adds them in Setup.":"No groups yet."}));
+  const p2=$("pick2"); p2.replaceChildren(); $("pick2-h").hidden=!S.addPick; if (!S.addPick) return;
+  let acts=[];
+  if (P){ const cat=catOf(S.addPick); acts=(S.config?.activities||[]).filter(a=>(a.cats||[]).includes(cat)); }
+  else acts=((S.config?.npGroups||[]).find(g=>g.name===S.addPick)?.acts||[]).map(n=>({name:n,unit:""}));
+  $("pick2-h").textContent=P?`Activity · ${catOf(S.addPick)}`:"Activity";
+  for (const a of acts) p2.append(el("button",{class:"tile",onclick:()=>addRow(S.addType,S.addPick,a.name)},a.name,a.unit?el("span",{class:"unitbadge",text:a.unit}):null));
+}
+$("copy-prev").addEventListener("click",()=>{
+  let d=add(S.day,-1); for(let i=0;i<10&&!(dayDoc(d).rows||[]).length;i++) d=add(d,-1);
+  const src=dayDoc(d).rows||[]; if(!src.length){ toast("No earlier day to copy"); return; }
+  const rows=[...(dayDoc(S.day).rows||[])]; let n=0;
+  for (const r of src) if(!rows.some(x=>x.type===r.type&&x.proj===r.proj&&x.act===r.act)){ rows.push({id:rid(),type:r.type,proj:r.proj,act:r.act,ph:r.ph,ah:null,pq:r.pq??null,aq:null,rem:""}); n++; }
+  setDay(S.day,rows); toast(n?`Copied ${n} from ${longDay(d)}`:"Already copied");
+});
+$("done-day").addEventListener("click",()=>{
+  const rows=dayDoc(S.day).rows||[]; const missing=rows.filter(r=>r.ah==null||r.ah==="").length;
+  if (missing){ toast(`${missing} ${missing===1?"activity has":"activities have"} no actual hours yet`); return; }
+  const noCount=rows.filter(r=>r.type==="P"&&unitOf(r.act)&&+r.ah>0&&!(+r.aq>0)).length;
+  if (noCount){ toast(`Add the ${noCount===1?"count":"counts"} (TCs / clauses) for ${noCount} counted ${noCount===1?"activity":"activities"} first`); return; }
+  const p=rows.reduce((a,r)=>a+(+r.ph||0),0), a=rows.reduce((x,r)=>x+(+r.ah||0),0);
+  confetti(); toast(a>=p?`Day wrapped – ${fmt(a)} h logged. Nice work.`:`Day wrapped – ${fmt(a)} of ${fmt(p)} h. Note any blockers above.`);
+});
+
+/* ================= DASHBOARD ================= */
+function weeksList(){
+  const start=monday(S.config?.planStart||todayStr()); const end=monday(todayStr());
+  const out=[]; let w=start; const last=end>start?add(end,7):add(start,7);
+  for (let i=0;i<80&&w<=last;i++){ out.push(w); w=add(w,7); } return out;
+}
+const sum=(a,k)=>a.reduce((x,r)=>x+r[k],0);
+function renderDash(){
+  if (S.view!=="dashboard" || !S.config) return;
+  const wsel=$("d-week"); const wks=weeksList(); const cur=wsel.value||monday(todayStr());
+  wsel.replaceChildren(...wks.map(w=>el("option",{value:w,text:`${weekLabel(w)} (${short(w)})`}))); wsel.value=wks.includes(cur)?cur:wks[wks.length-1]||"";
+  const psel=$("d-proj"); const pv=psel.value;
+  psel.replaceChildren(el("option",{value:"",text:"All projects"}),...(S.config?.projects||[]).filter(p=>p.name).map(p=>el("option",{value:p.name,text:p.name}))); psel.value=pv;
+  const WK=wsel.value, PF=psel.value, td=todayStr();
+  const all=allRecords(); const recs=PF?all.filter(r=>r.type==="P"&&r.proj===PF):all; const wk=recs.filter(r=>r.wk===WK);
+  const slot=$("sample-slot"); slot.replaceChildren();
+  if (S.sample) slot.append(el("div",{class:"sample-banner"},el("b",{text:"Sample data"}),"Made-up entries to show how the dashboard reads – nothing here is saved.",el("button",{class:"btn",onclick:()=>{S.sample=false;render();},text:"Back to real data"})));
+  else if (!S.days.size) slot.append(el("div",{class:"sample-banner"},"No check-ins yet. Once engineers log their day, this fills in.",el("button",{class:"btn",onclick:()=>{S.sample=true;S.sampleDays=makeSample();render();},text:"Preview with sample data"})));
+  const planW=sum(wk,"ph"), actW=sum(wk,"ah"); const engs=engineers();
+  const loggedToday=new Set(all.filter(r=>r.date===td&&(r.ah>0||r.ph>0)).map(r=>r.eng));
+  const cnt=re=>{ const x=wk.filter(r=>r.unit&&re.test(r.act)); return [sum(x,"pq"),sum(x,"aq")]; };
+  const [cP,cA]=cnt(/creation/i),[eP,eA]=cnt(/execution\//i),[rP,rA]=cnt(/review/i);
+  $("kpis").replaceChildren(
+    kpi("Hours this week",fmt(actW),`/ ${fmt(planW)} h planned`,planW?actW/planW:0),
+    kpi("Logged today",`${loggedToday.size}`,`/ ${engs.length} engineers`,engs.length?loggedToday.size/engs.length:0),
+    kpi("TCs created",fmt(cA,0),`/ ${fmt(cP,0)} planned`,cP?cA/cP:0),
+    kpi("TCs executed",fmt(eA,0),`/ ${fmt(eP,0)} planned`,eP?eA/eP:0),
+    kpi("Clauses reviewed",fmt(rA,0),`/ ${fmt(rP,0)} planned`,rP?rA/rP:0));
+  renderProd(recs,WK); renderProjects(all,WK,td,PF); renderTeam(recs,WK,td); renderMatrix(recs,WK); renderTrend(recs); renderCounts(wk,td); renderFeed(wk);
+}
+function kpi(k,v,sub,ratio){ return el("div",{class:"kpi"},el("span",{class:"k",text:k}),el("span",{class:"v num"},v," ",el("small",{text:sub})),el("div",{class:"meter"},el("i",{style:`width:${Math.min(100,Math.round(ratio*100))}%`}))); }
+function setSeg(ids,on){ for (const id of ids) $(id).setAttribute("aria-pressed",String(id===on)); }
+$("pv-eng").addEventListener("click",()=>{S.pv.by="eng";renderDash();}); $("pv-prj").addEventListener("click",()=>{S.pv.by="prj";renderDash();});
+$("pv-all").addEventListener("click",()=>{S.pv.period="all";renderDash();}); $("pv-wk").addEventListener("click",()=>{S.pv.period="week";renderDash();}); $("pv-trend").addEventListener("click",()=>{S.pv.period="trend";renderDash();});
+$("pv-act").addEventListener("change",e=>{S.pv.act=e.target.value;renderDash();}); $("pv-metric").addEventListener("change",e=>{S.pv.metric=e.target.value;renderDash();});
+function agg(rs){ const x={pq:sum(rs,"pq"),aq:sum(rs,"aq"),ph:sum(rs,"ph"),ah:sum(rs,"ah")}; x.phu=x.pq?x.ph/x.pq:null; x.ahu=x.aq?x.ah/x.aq:null; x.uph=x.ah&&x.aq?x.aq/x.ah:null; return x; }
+function vsPill(x){ if (x.phu==null||x.ahu==null) return "–"; const d=(x.ahu/x.phu-1)*100; if (Math.abs(d)<0.5) return el("span",{class:"pill idle",text:"on plan"});
+  return d>0?el("span",{class:"pill "+(d>10?"bad":"warn"),text:`${Math.round(d)}% slower`}):el("span",{class:"pill good",text:`${Math.round(-d)}% faster`}); }
+function renderProd(recs,WK){
+  const by=S.pv.by, per=S.pv.period;
+  setSeg(["pv-eng","pv-prj"],by==="eng"?"pv-eng":"pv-prj"); setSeg(["pv-all","pv-wk","pv-trend"],{all:"pv-all",week:"pv-wk",trend:"pv-trend"}[per]);
+  const counted=(S.config?.activities||[]).filter(a=>a.unit);
+  const asel=$("pv-act"); asel.replaceChildren(el("option",{value:"",text:"All counted activities"}),...counted.map(a=>el("option",{value:a.name,text:`${a.name} (${a.unit})`})));
+  if (!counted.some(a=>a.name===S.pv.act)) S.pv.act=""; asel.value=S.pv.act;
+  $("pv-metric").hidden=per!=="trend"; $("pv-metric").value=S.pv.metric;
+  let R=recs.filter(r=>r.type==="P"&&r.unit&&(!S.pv.act||r.act===S.pv.act)); if (per==="week") R=R.filter(r=>r.wk===WK);
+  const P=by==="eng"?"eng":"proj", Q=by==="eng"?"proj":"eng";
+  $("pv-cap").textContent=(per==="all"?"All weeks to date. ":per==="week"?`${weekLabel(WK)} only. `:"Each week side by side. ")+(by==="eng"?"Each engineer, with their split by project underneath.":"Each project, with the split by engineer underneath.")+" Hours per unit = hours ÷ TCs or clauses; more than 10% slower than plan is red.";
+  const t=$("t-prod"); t.replaceChildren();
+  const acts=[...new Set(R.map(r=>r.act))].sort((a,b)=>counted.findIndex(x=>x.name===a)-counted.findIndex(x=>x.name===b));
+  const prim=[...new Set(R.map(r=>r[P]))].sort((a,b)=>by==="eng"?engineers().indexOf(a)-engineers().indexOf(b):a.localeCompare(b));
+  if (!R.length){ t.append(el("tbody",{},el("tr",{},el("td",{class:"empty",text:"No TC or clause counts logged for this selection yet."})))); return; }
+  if (per!=="trend"){
+    t.append(el("thead",{},el("tr",{},...[by==="eng"?"Engineer":"Project",by==="eng"?"Project":"Engineer","Activity","Plan count","Actual count","Plan hrs","Actual hrs","Plan h / unit","Actual h / unit","Units / hour","vs plan"].map((h,i)=>el("th",{class:i>2&&i<10?"n":"",text:h})))));
+    const tb=el("tbody");
+    for (const p of prim) for (const a of acts){
+      const rs=R.filter(r=>r[P]===p&&r.act===a); if(!rs.length) continue; const x=agg(rs); const u=unitOf(a);
+      const row=(cls,c1,c2,x)=>el("tr",{class:cls},el("td",{},c1),el("td",{},c2),el("td",{},a,el("span",{class:"unitbadge",text:u})),el("td",{class:"n",text:fmt(x.pq,0)}),el("td",{class:"n",text:fmt(x.aq,0)}),el("td",{class:"n",text:fmt(x.ph)}),el("td",{class:"n",text:fmt(x.ah)}),el("td",{class:"n",text:fmt(x.phu,2)}),el("td",{class:"n",text:fmt(x.ahu,2)}),el("td",{class:"n",text:fmt(x.uph,1)}),el("td",{},vsPill(x)));
+      const secs=[...new Set(rs.map(r=>r[Q]))];
+      tb.append(row("sub",el("b",{text:p}),secs.length>1?`All ${by==="eng"?"projects":"engineers"}`:secs[0],x));
+      if (secs.length>1) for (const q of secs.sort()) tb.append(row("det","",q,agg(rs.filter(r=>r[Q]===q))));
+    }
+    t.append(tb); return;
+  }
+  const wks=weeksList().filter(w=>R.some(r=>r.wk===w)); const M=S.pv.metric;
+  t.append(el("thead",{},el("tr",{},el("th",{text:by==="eng"?"Engineer":"Project"}),el("th",{text:"Activity"}),...wks.map(w=>el("th",{class:"n",text:weekLabel(w).replace(" week","")})),el("th",{class:"n",text:"All weeks"}))));
+  const tb=el("tbody");
+  const cell=x=>{ if(!x.pq&&!x.aq&&!x.ah) return el("td",{class:"wk"});
+    const v=M==="hpu"?fmt(x.ahu,2):M==="uph"?fmt(x.uph,1):fmt(x.aq,0);
+    const sub=M==="hpu"?`plan ${fmt(x.phu,2)}`:M==="uph"?`plan ${x.ph&&x.pq?fmt(x.pq/x.ph,1):"–"}`:`plan ${fmt(x.pq,0)}`;
+    const slow=x.phu!=null&&x.ahu!=null&&x.ahu>x.phu*1.1, fast=x.phu!=null&&x.ahu!=null&&x.ahu<=x.phu;
+    return el("td",{class:"wk"+(M!=="cnt"&&slow?" slow":M!=="cnt"&&fast?" fast":"")},v,el("small",{text:sub})); };
+  for (const p of prim) for (const a of acts){ const rs=R.filter(r=>r[P]===p&&r.act===a); if(!rs.length) continue;
+    tb.append(el("tr",{},el("td",{},el("b",{text:p})),el("td",{},a,el("span",{class:"unitbadge",text:unitOf(a)})),...wks.map(w=>cell(agg(rs.filter(r=>r.wk===w)))),cell(agg(rs)))); }
+  t.append(tb);
+}
+function renderProjects(all,WK,td,PF){
+  const t=$("t-proj"); t.replaceChildren();
+  t.append(el("thead",{},el("tr",{},...["Project","Engineers","Wk plan due","Wk actual","Status","Effort used","Counts (wk, actual / plan)","Schedule B/A/W","Dependency","Blockers this week"].map((h,i)=>el("th",{class:[2,3].includes(i)?"n":"",text:h})))));
+  const tb=el("tbody"); const projs=(S.config?.projects||[]).filter(p=>p.name&&(!PF||p.name===PF));
+  for (const p of projs){
+    const R=all.filter(r=>r.type==="P"&&r.proj===p.name); const W=R.filter(r=>r.wk===WK);
+    const engs=[...new Set(R.filter(r=>r.ph>0||r.ah>0).map(r=>r.eng))];
+    const due=W.filter(r=>r.date<=td).reduce((a,r)=>a+r.ph,0), act=W.reduce((a,r)=>a+r.ah,0); const totA=R.reduce((a,r)=>a+r.ah,0); const eff=+p.effort||0;
+    const status=(!due&&!act)?el("span",{class:"pill idle",text:p.active===false?"Closed":"No plan"}):act>=0.9*due?el("span",{class:"pill good",text:"On track"}):el("span",{class:"pill bad",text:"Behind"});
+    const used=eff?el("div",{class:"mini"},el("div",{class:"track"},el("i",{class:totA>eff?"over":"",style:`width:${Math.min(100,totA/eff*100)}%`})),el("span",{class:"num",text:`${Math.round(totA/eff*100)}%`})):el("span",{class:"cat",text:totA?`${fmt(totA)} h, no estimate`:"–"});
+    const cm=new Map(); for(const r of W) if(r.unit){ const c=cm.get(r.act)||{p:0,a:0,u:r.unit}; c.p+=r.pq; c.a+=r.aq; cm.set(r.act,c); }
+    const counts=cm.size?el("div",{},...[...cm].map(([a,c])=>el("div",{class:"cat"},`${a}: `,el("b",{class:"num",text:`${fmt(c.a,0)} / ${fmt(c.p,0)}`})," "+c.u))):el("span",{class:"cat",text:"–"});
+    const sched=(p.best||p.avg||p.worst)?`${p.best??"–"} / ${p.avg??"–"} / ${p.worst??"–"} d`:"–";
+    const bl=W.filter(r=>r.rem); const blk=bl.length?el("div",{},...bl.slice(0,3).map(r=>el("div",{class:"cat",text:`${r.eng} (${short(r.date)}): ${r.rem}`})),bl.length>3?el("div",{class:"cat",text:`+${bl.length-3} more`}):null):el("span",{class:"cat",text:"–"});
+    tb.append(el("tr",{},el("td",{},el("b",{text:p.name}),el("div",{class:"cat",text:p.cat||""})),el("td",{text:engs.join(", ")||"–"}),el("td",{class:"n",text:fmt(due)}),el("td",{class:"n",text:fmt(act)}),el("td",{},status),el("td",{},used),el("td",{},counts),el("td",{class:"num",text:sched}),el("td",{class:"cat",text:p.dep||"–"}),el("td",{},blk)));
+  }
+  if(!projs.length) tb.append(el("tr",{},el("td",{colspan:"10",class:"empty",text:"No projects set up yet."}))); t.append(tb);
+}
+function renderTeam(recs,WK,td){
+  const t=$("t-team"); t.replaceChildren(); const days=Array.from({length:7},(_,i)=>add(WK,i));
+  t.append(el("thead",{},el("tr",{},el("th",{text:"Engineer"}),...days.map(d=>el("th",{class:"n",text:`${DN[dow(d)]} ${pd(d).getUTCDate()}`})),el("th",{class:"n",text:"Week"}))));
+  const tb=el("tbody");
+  for (const e of engineers()){
+    const tr=el("tr",{},el("td",{},el("b",{text:e}))); let P=0,A=0;
+    for (const d of days){ const R=recs.filter(r=>r.eng===e&&r.date===d); const p=sum(R,"ph"), a=sum(R,"ah"); P+=p; A+=a;
+      const low=p>0&&a<0.9*p&&(d<td||a>0), ok=p>0&&a>=0.9*p;
+      tr.append(el("td",{class:"c"+(low?" lowc":ok&&a>0?" okc":"")},(p||a)?el("div",{class:"cell-pa"},el("span",{class:"a",text:(a>0||d<=td)?fmt(a):"–"}),el("span",{class:"p",text:`/ ${fmt(p)}`})):"")); }
+    tr.append(el("td",{class:"c"},el("div",{class:"cell-pa"},el("b",{class:"a",text:fmt(A)}),el("span",{class:"p",text:`/ ${fmt(P)}`})))); tb.append(tr);
+  }
+  t.append(tb);
+}
+function renderMatrix(recs,WK){
+  const t=$("t-matrix"); t.replaceChildren(); const W=recs.filter(r=>r.wk===WK&&r.type==="P");
+  const projs=[...new Set(W.map(r=>r.proj))]; const engs=engineers().filter(e=>W.some(r=>r.eng===e));
+  if(!projs.length){ t.append(el("tbody",{},el("tr",{},el("td",{class:"empty",text:"No project hours planned this week."})))); return; }
+  const v=(p,e)=>sum(W.filter(r=>r.proj===p&&r.eng===e),"ph"); const max=Math.max(1,...projs.flatMap(p=>engs.map(e=>v(p,e))));
+  t.append(el("thead",{},el("tr",{},el("th",{text:"Project"}),...engs.map(e=>el("th",{class:"n",text:e})))));
+  const tb=el("tbody"); for (const p of projs){ const tr=el("tr",{},el("td",{},el("b",{text:p}))); for (const e of engs){ const x=v(p,e); tr.append(el("td",{class:"c",style:x?`background:color-mix(in srgb, var(--accent) ${Math.round(12+x/max*55)}%, transparent)`:"",text:x?fmt(x):""})); } tb.append(tr); }
+  t.append(tb);
+}
+function renderTrend(recs){
+  const wks=weeksList(); const data=wks.map(w=>({w,p:sum(recs.filter(r=>r.wk===w),"ph"),a:sum(recs.filter(r=>r.wk===w),"ah")}));
+  const W=520,H=220,L=40,B=34,T=12; const max=Math.max(10,...data.flatMap(d=>[d.p,d.a])); const nice=Math.ceil(max/20)*20;
+  const bw=(W-L-10)/Math.max(1,data.length); const y=v=>T+(H-T-B)*(1-v/nice);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Planned vs actual hours per week">`;
+  for(let i=0;i<=4;i++){ const v=nice*i/4; s+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" style="fill:var(--muted);font-family:var(--f-mono)">${Math.round(v)}</text>`; }
+  data.forEach((d,i)=>{ const x=L+i*bw; const w=Math.min(18,bw*.32);
+    s+=`<rect x="${x+bw/2-w-1}" y="${y(d.p)}" width="${w}" height="${H-B-y(d.p)}" rx="2" style="fill:var(--plan)"/><rect x="${x+bw/2+1}" y="${y(d.a)}" width="${w}" height="${H-B-y(d.a)}" rx="2" style="fill:var(--accent)"/>`;
+    if (data.length<=10||i%2===0) s+=`<text x="${x+bw/2}" y="${H-B+14}" text-anchor="middle" font-size="9.5" style="fill:var(--muted);font-family:var(--f-body)">${weekLabel(d.w).replace(" week","")}</text>`; });
+  $("trend").innerHTML=s+"</svg>";
+}
+function renderCounts(wk,td){
+  const t=$("t-counts"); t.replaceChildren(); const m=new Map();
+  for(const r of wk.filter(r=>r.unit)){ const k=r.eng+"|"+r.act; const x=m.get(k)||{eng:r.eng,act:r.act,unit:r.unit,p:0,a:0,due:0}; x.p+=r.pq; x.a+=r.aq; if(r.date<=td) x.due+=r.pq; m.set(k,x); }
+  t.append(el("thead",{},el("tr",{},...["Engineer","Activity","Plan (week)","Actual","Done vs due"].map((h,i)=>el("th",{class:i>1?"n":"",text:h})))));
+  const tb=el("tbody");
+  for (const x of [...m.values()].sort((a,b)=>a.eng.localeCompare(b.eng))){ const r=x.due?x.a/x.due:null;
+    tb.append(el("tr",{},el("td",{text:x.eng}),el("td",{},x.act,el("span",{class:"unitbadge",text:x.unit})),el("td",{class:"n",text:fmt(x.p,0)}),el("td",{class:"n",text:fmt(x.a,0)}),el("td",{class:"n"},r==null?"–":el("span",{class:"pill "+(r>=0.9?"good":"bad"),text:Math.round(r*100)+"%"})))); }
+  if(!m.size) tb.append(el("tr",{},el("td",{colspan:"5",class:"empty",text:"No counts this week."}))); t.append(tb);
+}
+function renderFeed(wk){
+  const f=$("feed"); f.replaceChildren(); const it=wk.filter(r=>r.rem).sort((a,b)=>b.date.localeCompare(a.date));
+  for (const r of it) f.append(el("div",{class:"feed-item"},el("div",{class:"meta",text:`${r.eng} · ${longDay(r.date)} · ${r.proj} – ${r.act}`}),r.rem));
+  if(!it.length) f.append(el("div",{class:"empty",text:"No remarks or blockers this week."}));
+}
+$("d-week").addEventListener("change",renderDash); $("d-proj").addEventListener("change",renderDash);
+$("d-csv").addEventListener("click",()=>{
+  const rows=allRecords().sort((a,b)=>a.date.localeCompare(b.date)||a.eng.localeCompare(b.eng));
+  const q=v=>{ const s=String(v??""); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
+  const csv="﻿"+["Date,Week,Engineer,Type,Project / Group,Category,Activity,Plan hrs,Actual hrs,Count unit,Plan count,Actual count,Remarks,Saved by",
+    ...rows.map(r=>[r.date,weekLabel(r.wk),r.eng,r.type==="P"?"Project":"Non-project",r.proj,r.cat,r.act,r.ph,r.ah,r.unit,r.unit?r.pq:"",r.unit?r.aq:"",r.rem,r.by].map(q).join(","))].join("\r\n");
+  const a=el("a",{href:URL.createObjectURL(new Blob([csv],{type:"text/csv"})),download:`test-lab-tracker-${todayStr()}.csv`}); document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+});
+function makeSample(){
+  const m=new Map(); const eng=engineers().slice(0,8); const projs=(S.config?.projects||[]).filter(p=>p.active!==false);
+  const rnd=(a,b)=>a+Math.random()*(b-a); const wk=monday(todayStr()); const td=todayStr();
+  eng.forEach((e,i)=>{ const p=projs[i%Math.max(1,projs.length)]; if(!p) return; const acts=(S.config.activities||[]).filter(a=>(a.cats||[]).includes(p.cat));
+    const a1=acts.find(a=>/creation/i.test(a.name))||acts[0], a2=acts.find(a=>/execution\//i.test(a.name))||acts[1]||acts[0];
+    for (let w=-2; w<=0; w++) for (let d=0; d<5; d++){ const date=add(wk,w*7+d); const past=date<=td;
+      const mk=(a,ph)=>{ const u=a.unit; const pq=u?Math.round(ph*(u==="TCs"?2.2:1.6)):null; const f=rnd(.75,1.12); return {type:"P",proj:p.name,act:a.name,ph,ah:past?Math.round(ph*f*2)/2:null,pq,aq:past&&u?Math.round(pq*f*rnd(.8,1.05)):null,rem:(past&&Math.random()<.06)?"Waiting on DUT firmware from OEM":""}; };
+      m.set(key(e,date),{date,eng:e,rows:[mk(a1,4.5),mk(a2,2.5),{type:"N",proj:"Meetings",act:"Daily Standup Meeting",ph:.5,ah:past?.5:null,rem:""}]}); } });
+  return m;
+}
+
+/* ================= SETUP: accounts ================= */
+async function loadUsers(){ try{ S.users=(await api("/api/users")).users; renderUsers(); }catch(e){} }
+function showSecret(who,pw){
+  const copy=el("button",{class:"btn",text:"Copy",onclick:async()=>{ try{ await navigator.clipboard.writeText(pw); toast("Copied"); }catch(e){ toast("Select the password and copy it"); } }});
+  $("secret-slot").replaceChildren(el("div",{class:"secret"},`Temporary password for ${who}: `,el("code",{text:pw}),copy,el("span",{class:"cat",text:"Shown once. They'll be asked to change it at first sign-in."}),el("button",{class:"x","aria-label":"Hide",text:"✕",onclick:()=>$("secret-slot").replaceChildren()})));
+}
+function renderUsers(){
+  const t=$("s-users"); if(!t) return; t.replaceChildren();
+  t.append(el("thead",{},el("tr",{},...["Name","Username","Engineer","Role","Status","Last sign-in",""].map(h=>el("th",{text:h})))));
+  const tb=el("tbody");
+  for (const u of S.users){
+    const eng=el("select",{id:`u-${u.id}-eng`,"aria-label":"Engineer"},el("option",{value:"",text:"–"}),...engineers().map(n=>el("option",{value:n,text:n}))); eng.value=u.engineer||"";
+    eng.addEventListener("change",()=>patchUser(u,{engineer:eng.value}));
+    const role=el("select",{id:`u-${u.id}-role`,"aria-label":"Role"},el("option",{value:"engineer",text:"Engineer"}),el("option",{value:"admin",text:"Admin"})); role.value=u.role;
+    role.addEventListener("change",()=>patchUser(u,{role:role.value}));
+    const me=u.id===S.me.id;
+    tb.append(el("tr",{},el("td",{},el("b",{text:u.name}),me?" (you)":""),el("td",{class:"num",text:u.username}),el("td",{},eng),el("td",{},role),
+      el("td",{},!u.active?el("span",{class:"badge wait",text:"Disabled"}):u.mustChange?el("span",{class:"badge wait",text:"Temporary password"}):el("span",{class:"badge ok",text:"Active"})),
+      el("td",{class:"cat",text:u.lastLogin?new Date(u.lastLogin).toLocaleString():"never"}),
+      el("td",{},el("div",{class:"idrow"},
+        el("button",{class:"btn",text:"Reset password",onclick:async()=>{ try{ const r=await api(`/api/users/${u.id}/reset`,{method:"POST"}); showSecret(u.username,r.tempPassword); loadUsers(); }catch(e){ toast(e.message); } }}),
+        me?null:el("button",{class:"btn",text:u.active?"Disable":"Enable",onclick:()=>patchUser(u,{active:!u.active})})))));
+  }
+  t.append(tb);
+  const nuEng=$("nu-eng"); const used=new Set(S.users.filter(u=>u.active).map(u=>u.engineer));
+  nuEng.replaceChildren(el("option",{value:"",text:"– none (admin only) –"}),...engineers().map(n=>el("option",{value:n,text:used.has(n)?`${n} (has an account)`:n,disabled:used.has(n)})));
+}
+async function patchUser(u,body){ try{ await api(`/api/users/${u.id}`,{method:"PATCH",body}); toast("Saved"); }catch(e){ toast(e.message); } loadUsers(); }
+$("add-user").addEventListener("submit",async e=>{
+  e.preventDefault(); $("nu-err").textContent="";
+  try{ const r=await api("/api/users",{method:"POST",body:{username:$("nu-user").value.trim().toLowerCase(),engineer:$("nu-eng").value,role:$("nu-role").value,name:$("nu-name").value.trim()}});
+    showSecret(r.user.username,r.tempPassword); $("nu-user").value=""; $("nu-name").value=""; loadUsers(); }
+  catch(x){ $("nu-err").textContent=x.message; }
+});
+
+/* ================= SETUP: configuration ================= */
+let draft=null, dirty=false;
+function cloneCfg(){ return JSON.parse(JSON.stringify(S.config||{planStart:monday(todayStr()),hrsPerDay:8,engineers:[],categories:[],activities:[],npGroups:[],projects:[]})); }
+function renderSetup(){
+  if (S.view!=="setup" || !isAdmin()) return;
+  renderUsers();
+  if (!draft) draft=cloneCfg();
+  $("s-start").value=draft.planStart||""; $("s-hrs").value=draft.hrsPerDay||8;
+  $("s-eng").value=(draft.engineers||[]).join("\n"); $("s-cats").value=(draft.categories||[]).join("\n");
+  $("s-np").value=(draft.npGroups||[]).map(g=>`${g.name}: ${g.acts.join(", ")}`).join("\n");
+  const pt=$("s-proj"); pt.replaceChildren(el("thead",{},el("tr",{},...["Project","Category","Active","Scope","Qty","Unit","Effort h","Best d","Avg d","Worst d","Dependency",""].map(h=>el("th",{text:h})))));
+  const pb=el("tbody");
+  (draft.projects||[]).forEach((p,i)=>{
+    const inp=(k,type="text",w)=>{ const x=el("input",{type,value:p[k]??"",id:`sp-${i}-${k}`,style:w?`width:${w}`:null}); x.addEventListener("change",()=>{ p[k]=type==="number"?(x.value===""?null:+x.value):x.value; }); return x; };
+    const cat=el("select",{id:`sp-${i}-cat`},...(draft.categories||[]).map(c=>el("option",{value:c,text:c}))); cat.value=p.cat||""; cat.addEventListener("change",()=>p.cat=cat.value);
+    const act=el("input",{type:"checkbox",class:"chk",id:`sp-${i}-active`}); act.checked=p.active!==false; act.addEventListener("change",()=>p.active=act.checked);
+    const unit=el("select",{id:`sp-${i}-unit`},...["","TCs","Clauses","Hrs"].map(u=>el("option",{value:u,text:u||"–"}))); unit.value=p.unit||""; unit.addEventListener("change",()=>p.unit=unit.value);
+    pb.append(el("tr",{},el("td",{},inp("name","text","150px")),el("td",{},cat),el("td",{style:"text-align:center"},act),el("td",{},inp("scope","text","220px")),el("td",{},inp("qty","number","70px")),el("td",{},unit),el("td",{},inp("effort","number","80px")),el("td",{},inp("best","number","60px")),el("td",{},inp("avg","number","60px")),el("td",{},inp("worst","number","60px")),el("td",{},inp("dep","text","200px")),
+      el("td",{},el("button",{class:"x","aria-label":"Remove project",onclick:()=>{dirty=true;draft.projects.splice(i,1);renderSetup();},text:"✕"}))));
+  });
+  pt.append(pb);
+  const at=$("s-acts"); const cats=draft.categories||[];
+  at.replaceChildren(el("thead",{},el("tr",{},el("th",{text:"Activity"}),...cats.map(c=>el("th",{text:c,style:"white-space:normal;text-align:center;min-width:80px"})),el("th",{text:"Count unit"}),el("th"))));
+  const ab=el("tbody");
+  (draft.activities||[]).forEach((a,i)=>{
+    const nm=el("input",{type:"text",value:a.name,id:`sa-${i}-name`,style:"width:260px"}); nm.addEventListener("change",()=>a.name=nm.value.trim());
+    const u=el("select",{id:`sa-${i}-unit`},...["","TCs","Clauses"].map(x=>el("option",{value:x,text:x||"hours only"}))); u.value=a.unit||""; u.addEventListener("change",()=>a.unit=u.value);
+    ab.append(el("tr",{},el("td",{},nm),...cats.map((c,j)=>{ const cb=el("input",{type:"checkbox",class:"chk",id:`sa-${i}-c${j}`,"aria-label":`${a.name} – ${c}`}); cb.checked=(a.cats||[]).includes(c); cb.addEventListener("change",()=>{ a.cats=(a.cats||[]).filter(x=>x!==c); if(cb.checked) a.cats.push(c); }); return el("td",{style:"text-align:center"},cb); }),el("td",{},u),
+      el("td",{},el("button",{class:"x","aria-label":"Remove activity",onclick:()=>{dirty=true;draft.activities.splice(i,1);renderSetup();},text:"✕"}))));
+  });
+  at.append(ab);
+}
+$("view-setup").addEventListener("change",e=>{ if(!e.target.closest("#people-sec")) dirty=true; });
+$("s-start").addEventListener("change",e=>draft.planStart=e.target.value);
+$("s-hrs").addEventListener("change",e=>draft.hrsPerDay=+e.target.value||8);
+$("s-eng").addEventListener("change",e=>draft.engineers=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean));
+$("s-cats").addEventListener("change",e=>{ draft.categories=e.target.value.split("\n").map(s=>s.trim()).filter(Boolean); renderSetup(); });
+$("s-np").addEventListener("change",e=>draft.npGroups=e.target.value.split("\n").map(l=>{ const i=l.indexOf(":"); if(i<0) return null; return {name:l.slice(0,i).trim(),acts:l.slice(i+1).split(",").map(s=>s.trim()).filter(Boolean)}; }).filter(g=>g&&g.name));
+$("s-proj-add").addEventListener("click",()=>{ dirty=true; draft.projects.push({name:"",cat:draft.categories[0]||"",active:true}); renderSetup(); });
+$("s-act-add").addEventListener("click",()=>{ dirty=true; draft.activities.push({name:"New activity",cats:[],unit:""}); renderSetup(); });
+$("s-reset").addEventListener("click",()=>{ draft=null; dirty=false; $("s-msg").textContent="Changes discarded."; renderSetup(); });
+$("s-save").addEventListener("click",async()=>{
+  const names=draft.projects.map(p=>(p.name||"").trim()).filter(Boolean);
+  if (new Set(names).size!==names.length){ $("s-msg").textContent="Two projects have the same name – make each name unique."; return; }
+  $("s-msg").textContent="Saving…";
+  try { const r=await api("/api/config",{method:"PUT",body:{config:draft}}); S.config=r.config; draft=null; dirty=false; $("s-msg").textContent="Saved. Everyone sees the new setup on their next refresh (within 15 s)."; toast("Setup saved"); render(); }
+  catch(e){ $("s-msg").textContent=e.message; }
+});
+
+/* ================= render & boot ================= */
+function render(fromSync){
+  renderCheckin(); renderDash();
+  // Background refreshes never touch the Setup form while someone is editing it.
+  if (fromSync && (dirty || $("view-setup").contains(document.activeElement))) return;
+  if (fromSync) draft=null;
+  renderSetup();
+}
+S.day=todayStr(); S.wkMon=monday(S.day);
+(async()=>{
+  try { const r=await api("/api/me"); await afterLogin(r.user); }
+  catch(e){ showScreen("login"); setTimeout(()=>$("li-user").focus(),50); }
+})();
+})();
+</script>
+</body>
+</html>
