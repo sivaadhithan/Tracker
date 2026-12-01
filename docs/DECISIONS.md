@@ -18,6 +18,9 @@ Newest last. One line each; add to it whenever something is decided.
 | 20 Nov 2026 | Commercial tools reviewed (Jira+Xray, Azure DevOps Server, SpiraTest, Redmine, TestRail, Polarion, Kiwi TCMS, Power BI). Decision: continue with our own tracker. |
 | 20 Nov 2026 | Completion must reflect review quality: clause statuses Created → Under IR → Addressing IR comments → IR completed → Under ER → Addressing ER comments → ER completed. Approach to be confirmed with the project sheet (import first, then clause register in the app). |
 | 1 Dec 2026 | Work moves to Claude Code with this hand-off. Plan: docs/PLAN.md (5 phases, usable on test VM by 11 Dec, Excels read-only on 8 Jan). |
+| 1 Dec 2026 | Code lives in a private GitHub repository (github.com/sivaadhithan/tracker), branch `main`. `data/` never committed. |
+| 1 Dec 2026 | New look: Apple-style "glass" (frosted panels, soft colour background, sliding tab highlight, count-up numbers, phone bottom tab bar). Built first as `reference/glass-preview.html` (+ `glass-layer.css`, `glass-fx.js`) on top of the approved demo; Phase 2 uses the same layer once Siva approves. |
+| 1 Dec 2026 | Remote access through the company VPN only; the app is not opened to the internet. Request for IT: docs/REMOTE-ACCESS.md. |
 
 ## Open questions (ask Siva)
 
